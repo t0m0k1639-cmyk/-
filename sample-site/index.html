@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ソラノ防災設備 見本サイト</title>
-<meta name="claude:search" content="架空の消火設備会社「ソラノ防災設備」の企業ホームページ見本です。縦に長い1ページ構成で、事業内容、施工の流れ、実績、会社概要、沿革、お知らせ、採用、お問い合わせフォームまでを掲載しています。赤と白、チャコールを基調に、建物の断面とスプリンクラー配管のイラストをメインビジュアルにしたコーポレートサイトのテンプレートです。">
+<meta name="claude:search" content="架空の消火設備会社「ソラノ防災設備」の企業ホームページ見本です。黒い全画面のオープニングに斜めの光の線が走り、明朝体のキャッチコピーが一文字ずつ現れ、夜景やスプリンクラーのイラストがズームしながら切り替わります。縦に長い1ページ構成で、事業内容、施工の流れ、実績、会社概要、沿革、お知らせ、採用、お問い合わせフォームまでを掲載しています。赤と白、チャコールを基調にしたコーポレートサイトのテンプレートです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a trustworthy corporate site, calm but confident
    IDEA a building's fire-safety drawing: section view, red pipe lines, hydrant-box red
@@ -35,7 +35,10 @@ img,svg{max-width:100%}
 .btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 /* header */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);transition:background .4s,color .4s,border-color .4s}
+header.ontop{background:transparent;color:#fff;border-color:transparent}
+header.ontop .logo small{color:rgba(255,255,255,.7)}
+header.ontop nav>a:not(.btn):hover{color:#ffc629}
 .hd{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 19px/1.1 "Zen Kaku Gothic New",sans-serif}
 .logo small{display:block;font:500 11px/1 "Noto Sans JP",sans-serif;color:var(--mute);margin-top:3px}
@@ -44,15 +47,32 @@ nav a{text-decoration:none;font-weight:500;font-size:15px}
 nav a:hover{color:var(--red2)}
 .menu{display:none;margin-left:auto;width:48px;height:48px;border:0;background:none;color:inherit;cursor:pointer}
 @media(max-width:860px){.menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 20px}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}nav .btn{margin-top:14px;justify-content:center}}
-/* hero */
-.hero{background:linear-gradient(var(--bg) 0 58%,var(--soft) 58%);padding-top:clamp(40px,6vw,80px)}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.hero h1{font-size:clamp(34px,5.4vw,68px);line-height:1.12}
-.hero h1 em{font-style:normal;color:var(--red2)}
-.hero .side p{color:var(--mute);margin-bottom:20px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.scene{display:block;width:100%;height:clamp(260px,34vw,440px);margin-top:clamp(24px,4vw,48px)}
-@media(max-width:700px){.hero .top{grid-template-columns:1fr}}
+/* hero: full-screen opening */
+.hero{position:relative;height:100svh;min-height:560px;background:#0c0d10;color:#fff;overflow:hidden;display:grid;place-items:center;text-align:center}
+.slides,.slide,.slide svg,#streaks{position:absolute;inset:0;width:100%;height:100%}
+.slide{opacity:0;transition:opacity 1.6s ease}
+.slide.on{opacity:1}
+.slide svg{transform-origin:60% 50%}
+.slide.on svg{animation:kb 7.5s linear forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.16)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(8,9,12,.35),rgba(8,9,12,.78));pointer-events:none;z-index:1}
+#streaks{z-index:2;pointer-events:none}
+.hero .hcopy{position:relative;z-index:3;padding:0 max(5vw,16px)}
+.hero h1{font:800 clamp(28px,7.6vw,84px)/1.3 "Shippori Mincho","Noto Serif JP",serif;letter-spacing:.04em;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.hero h1 .ln{display:block}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.45em) scale(1.25);animation:chIn .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.9s + var(--i)*.07s)}
+@keyframes chIn{to{opacity:1;transform:none}}
+.hero h1 em{font-style:normal;color:#ff4a3d}
+.hero .sub{margin:28px auto 0;max-width:34em;color:rgba(255,255,255,.85);opacity:0;animation:fadeUp 1s ease 2.6s forwards}
+.hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px;opacity:0;animation:fadeUp 1s ease 2.9s forwards}
+.hero .btn.ghost{color:#fff}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sd{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);font:500 13px/1 "Noto Sans JP",sans-serif;letter-spacing:.08em;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeUp 1s ease 3.2s forwards}
+.sd i{display:block;width:1px;height:64px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.sd i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:sdl 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes sdl{to{top:100%}}
+.curtain{position:absolute;inset:0;z-index:4;background:#0c0d10;pointer-events:none;animation:cur 1.2s ease .2s forwards}
+@keyframes cur{to{opacity:0;visibility:hidden}}
 /* stats strip */
 .stats{background:var(--red);color:#fff}
 .stats .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:24px}
@@ -138,9 +158,32 @@ footer .logo{color:#fff}
 footer nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0;position:static;flex-direction:row;background:none;border:0;padding:0}
 footer nav a{border:0;padding:0}
 .copy{max-width:1240px;margin:32px auto 0;font-size:13px;color:#8d939c;border-top:1px solid #33363d;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-.drop{animation:fall 2.4s linear infinite}
-@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(34px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.drop{animation:none}html{scroll-behavior:auto}}
+/* scroll reveal (only when script runs) */
+.js .rv{opacity:0;transform:translateY(48px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.on{opacity:1;transform:none}
+.js .wipe{clip-path:polygon(0 0,0 0,0 100%,0 100%);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1);transition-delay:var(--d,0s)}
+.js .wipe.on{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.about .fig{clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.js .about .fig.wipe.on{clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.lbl{display:flex;align-items:center;gap:12px;font-size:clamp(18px,2vw,24px);letter-spacing:.06em}
+.lbl::before{content:"";width:40px;height:2px;background:currentColor;transform-origin:left;transition:transform .8s ease .2s}
+.js .lbl.rv:not(.on)::before{transform:scaleX(0)}
+.card{transition:transform .35s,box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 14px 30px -18px rgba(212,35,27,.6)}
+.works .thumb svg{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.works figure:hover .thumb svg{transform:scale(1.08)}
+.band.svc,.band.co{clip-path:polygon(0 0,100% 40px,100% 100%,0 100%);padding-top:calc(clamp(56px,7vw,104px) + 30px)}
+.stats{position:relative;overflow:hidden}
+.stats::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);transform:translateX(-100%);animation:shine 5s ease-in-out 3.5s infinite}
+@keyframes shine{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+/* fixed recruit badge */
+.rbadge{position:fixed;right:0;bottom:0;z-index:25;display:grid;place-items:center;gap:6px;width:230px;padding:16px 18px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#d4231b,#ff7a1a,#ffc629,#d4231b);background-size:300% 100%;animation:grad 6s linear infinite;transition:transform .3s}
+.rbadge:hover{transform:translateY(-4px)}
+.rbadge b{font:900 26px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.12em}
+.rbadge span{background:#fff;color:#1c1e23;font-size:13px;font-weight:700;padding:4px 0;width:100%;text-align:center}
+@keyframes grad{to{background-position:300% 0}}
+@media(max-width:600px){.rbadge{left:0;width:auto;grid-auto-flow:column;padding:10px 16px}.rbadge b{font-size:20px}.rbadge span{width:auto;padding:4px 14px}footer{padding-bottom:90px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -165,15 +208,16 @@ footer nav a{border:0;padding:0}
 </header>
 
 <main id="top">
-<section class="hero">
-  <div class="top">
-    <h1>見えない場所で、<br><em>いざ</em>という日を<br>守る。</h1>
-    <div class="side">
-      <p>スプリンクラーから消火栓、火災報知設備まで。設計・施工・点検をひとつのチームで担い、建物と人の安全を支えています。</p>
-      <div class="cta"><a class="btn" href="#contact">ご相談はこちら</a><a class="btn ghost" href="#service">事業内容を見る</a></div>
-    </div>
+<section class="hero" aria-label="トップ">
+  <div class="slides" id="slides" aria-hidden="true"></div>
+  <canvas id="streaks" aria-hidden="true"></canvas>
+  <div class="hcopy">
+    <h1 id="hl"><span class="ln">見えない場所で、</span><span class="ln"><em>いざ</em>という日を守る。</span></h1>
+    <p class="sub">スプリンクラーから消火栓、火災報知設備まで。設計・施工・点検をひとつのチームで担い、建物と人の安全を支えています。</p>
+    <div class="cta"><a class="btn" href="#contact">ご相談はこちら</a><a class="btn ghost" href="#about">私たちについて</a></div>
   </div>
-  <svg class="scene" id="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ビルの断面に赤い消火配管が通り、各階のスプリンクラーヘッドが並ぶイラスト"></svg>
+  <a class="sd" href="#about">Scroll Down<i></i></a>
+  <div class="curtain"></div>
 </section>
 
 <section class="stats band" aria-label="数字で見る">
@@ -193,7 +237,7 @@ footer nav a{border:0;padding:0}
       <p>私たちは、オフィスビルや商業施設、工場、病院などの消火設備を手がける専門会社です。図面の段階から竣工後の点検まで、同じチームが責任を持って関わります。</p>
       <p>設備は「使われないこと」が一番の幸せです。だからこそ、いざという時に確実に動くよう、見えない配管の一本まで丁寧に仕上げます。</p>
     </div>
-    <div class="fig"><svg id="crew" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label="ヘルメット姿の作業員が天井の配管を点検するイラスト"></svg></div>
+    <div class="fig wipe"><svg id="crew" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label="ヘルメット姿の作業員が天井の配管を点検するイラスト"></svg></div>
   </div>
 </section>
 
@@ -310,6 +354,7 @@ footer nav a{border:0;padding:0}
   </div>
   <div class="copy"><span>© 2026 Sorano Fire Safety Co., Ltd.</span><span>このページは架空の会社による見本です。社名・人名・数字・実績・連絡先はすべてサンプルです。</span></div>
 </footer>
+<a class="rbadge" href="#recruit"><b>RECRUIT</b><span>採用情報を見る</span></a>
 
 <script>
 {
@@ -344,27 +389,76 @@ document.getElementById('hist').innerHTML=hist.map(r=>`<tr><td>${r[0]}</td><td>$
 const news=[['2026.11.20','お知らせ','年末年始の営業日についてのご案内'],['2026.10.02','採用','2027年度 新卒採用のエントリー受付を開始しました'],['2026.07.15','実績','複合アリーナの消火設備工事が竣工しました'],['2026.04.01','お知らせ','保守部の24時間受付体制を拡充しました']];
 document.getElementById('newsList').innerHTML=news.map(n=>`<li><time>${n[0]}</time><span class="tag">${n[1]}</span><span>${n[2]}</span></li>`).join('');
 
-/* hero scene: building cross-section with a red sprinkler main */
-const sc=document.getElementById('scene');
-let g='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde9e4"/><stop offset="1" stop-color="#f6f3f1"/></linearGradient></defs>';
-g+='<rect width="1200" height="440" fill="url(#sky)"/>';
-let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
-for(let i=0;i<14;i++){const w=60+rnd()*70,h=80+rnd()*150,x=i*92-20;g+=`<rect x="${x}" y="${420-h}" width="${w}" height="${h}" fill="#e4d9d5"/>`}
-for(let i=0;i<10;i++){const w=70+rnd()*60,h=60+rnd()*110,x=i*130-40;g+=`<rect x="${x}" y="${420-h}" width="${w}" height="${h}" fill="#d6c8c3"/>`}
-const BX=330,BW=540,FL=5,FH=64,TOP=420-FL*FH;
-g+=`<rect x="${BX+BW}" y="${TOP+10}" width="30" height="${FL*FH-10}" fill="#9b8f8b"/>`;
-g+=`<rect x="${BX}" y="${TOP}" width="${BW}" height="${FL*FH}" fill="#ffffff"/>`;
-for(let f=0;f<FL;f++){const y=TOP+f*FH;g+=`<rect x="${BX}" y="${y}" width="${BW}" height="8" fill="#1c1e23"/>`;
- for(let k=0;k<6;k++){const hx=BX+60+k*80;g+=`<path d="M${hx} ${y+14}v8" stroke="${R}" stroke-width="3"/><path d="M${hx-7} ${y+24}h14" stroke="#1c1e23" stroke-width="3"/>`;
-  if(f===1&&k>1&&k<5)for(let d=0;d<3;d++)g+=`<circle class="drop" style="animation-delay:${(d*.8+k*.3).toFixed(1)}s" cx="${hx-6+d*6}" cy="${y+30}" r="2.6" fill="#3b8fd0"/>`}
- g+=`<path d="M${BX+30} ${y+14}H${BX+BW-30}" stroke="${R}" stroke-width="5"/>`;
- g+=`<rect x="${BX+BW-90}" y="${y+28}" width="26" height="30" fill="${R}"/><circle cx="${BX+BW-77}" cy="${y+40}" r="6" fill="#fff"/>`;
- g+=`<rect x="${BX+60}" y="${y+36}" width="70" height="22" fill="#f1ebe8"/><rect x="${BX+180}" y="${y+30}" width="40" height="28" fill="#e9e1dd"/>`}
-g+=`<path d="M${BX+30} 420V${TOP+14}" stroke="${R}" stroke-width="8"/>`;
-g+=`<rect x="${BX}" y="${TOP-14}" width="${BW}" height="14" fill="#1c1e23"/>`;
-g+=`<rect x="${BX-20}" y="380" width="44" height="40" fill="${R}"/><rect x="${BX-14}" y="388" width="32" height="10" fill="#fff"/>`;
-g+=`<rect x="0" y="418" width="1200" height="22" fill="#1c1e23"/>`;
-sc.innerHTML=g;
+document.documentElement.classList.add('js');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* headline: split into letters */
+let ci=0;
+const split=n=>{for(const k of [...n.childNodes]){if(k.nodeType===3){const f=document.createDocumentFragment();for(const t of k.textContent){const sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--i',ci++);sp.textContent=t;f.appendChild(sp)}k.replaceWith(f)}else split(k)}};
+const hl=document.getElementById('hl');hl.setAttribute('aria-label',hl.textContent);split(hl);
+
+/* hero background scenes (illustrated stand-ins for photos) */
+let sd=11;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
+const W1=1600,H1=900;
+const city=()=>{let g=`<defs><linearGradient id="nk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f1e"/><stop offset=".7" stop-color="#3a1a22"/><stop offset="1" stop-color="#6b2420"/></linearGradient><radialGradient id="mn"><stop offset="0" stop-color="#ffe9c2" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9c2" stop-opacity="0"/></radialGradient></defs><rect width="${W1}" height="${H1}" fill="url(#nk)"/><circle cx="1250" cy="200" r="160" fill="url(#mn)"/><circle cx="1250" cy="200" r="46" fill="#fff4dc"/>`;
+ [['#1d1f2e',.45,520],['#14151f',.7,380],['#0a0b10',1,260]].forEach(([c,o,base],L)=>{let x=-40;while(x<W1){const w=80+rr()*140,h=base+rr()*(330-L*40);const y=H1-h;g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+  if(L>0)for(let yy=y+18;yy<H1-20;yy+=26)for(let xx=x+12;xx<x+w-16;xx+=22)if(rr()<.32)g+=`<rect x="${xx}" y="${yy}" width="10" height="12" fill="${rr()<.12?'#ff5a3c':'#ffd27a'}" opacity="${(.35+rr()*.6)*o}"/>`;
+  if(L===2&&rr()<.4)g+=`<circle cx="${x+w/2}" cy="${y-8}" r="5" fill="#ff2a1a"><animate attributeName="opacity" values="1;.15;1" dur="1.6s" repeatCount="indefinite"/></circle>`;x+=w+6}});
+ return g};
+const spray=()=>{let g=`<defs><radialGradient id="bg2" cx=".5" cy=".35"><stop offset="0" stop-color="#3a2a26"/><stop offset="1" stop-color="#0c0d10"/></radialGradient><linearGradient id="pp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset=".5" stop-color="#d4231b"/><stop offset="1" stop-color="#7d120d"/></linearGradient><linearGradient id="br" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".5" stop-color="#f1d27a"/><stop offset="1" stop-color="#7a5a20"/></linearGradient><radialGradient id="cone" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#bfe3ff" stop-opacity=".35"/><stop offset="1" stop-color="#bfe3ff" stop-opacity="0"/></radialGradient></defs><rect width="${W1}" height="${H1}" fill="url(#bg2)"/><rect width="${W1}" height="170" fill="#16171b"/><rect y="168" width="${W1}" height="4" fill="#2b2d33"/>`;
+ g+=`<rect y="96" width="${W1}" height="46" fill="url(#pp)"/><rect y="100" width="${W1}" height="6" fill="#fff" opacity=".25"/>`;
+ for(const x of [260,1340])g+=`<rect x="${x-14}" y="90" width="28" height="58" fill="#5d0d09"/>`;
+ g+=`<path d="M700 335L900 335L1300 ${H1}L300 ${H1}z" fill="url(#cone)"/>`;
+ g+=`<rect x="784" y="142" width="32" height="80" fill="url(#pp)"/><path d="M770 222h60l-8 28h-44z" fill="url(#br)"/><path d="M786 250l-6 70M814 250l6 70" stroke="url(#br)" stroke-width="9" stroke-linecap="round"/><ellipse cx="800" cy="300" rx="8" ry="20" fill="#e8362a" opacity=".9"/><ellipse cx="800" cy="328" rx="96" ry="12" fill="url(#br)"/>`;
+ for(let i=0;i<70;i++){const a=(-75+rr()*150)*Math.PI/180,L=420+rr()*520,x2=800+Math.sin(a)*L,y2=335+Math.cos(a)*L*.95;const d=8+rr()*30;g+=`<path d="M${800+Math.sin(a)*60} ${335+Math.cos(a)*40}L${x2.toFixed(0)} ${y2.toFixed(0)}" stroke="#d6eeff" stroke-opacity="${(.15+rr()*.45).toFixed(2)}" stroke-width="${(1+rr()*2.4).toFixed(1)}" stroke-dasharray="${d} ${d*1.6}" stroke-linecap="round">${RM?'':`<animate attributeName="stroke-dashoffset" from="0" to="${-d*2.6*4}" dur="${(.8+rr()*.8).toFixed(2)}s" repeatCount="indefinite"/>`}</path>`}
+ return g};
+const hyd=()=>{let g=`<defs><linearGradient id="wl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4c52"/><stop offset="1" stop-color="#16171b"/></linearGradient><linearGradient id="bx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0352a"/><stop offset="1" stop-color="#9c160f"/></linearGradient><radialGradient id="lp"><stop offset="0" stop-color="#ff3a2a" stop-opacity=".95"/><stop offset=".25" stop-color="#ff3a2a" stop-opacity=".45"/><stop offset="1" stop-color="#ff3a2a" stop-opacity="0"/></radialGradient></defs><rect width="${W1}" height="${H1}" fill="url(#wl)"/>`;
+ for(let i=0;i<40;i++)g+=`<rect x="${(rr()*W1).toFixed(0)}" y="${(rr()*H1).toFixed(0)}" width="${(40+rr()*160).toFixed(0)}" height="2" fill="#fff" opacity="${(rr()*.05).toFixed(3)}"/>`;
+ g+=`<rect x="980" y="250" width="420" height="600" fill="#0c0d10" opacity=".5" transform="translate(26 22)"/><rect x="980" y="250" width="420" height="600" fill="url(#bx)"/><rect x="1000" y="270" width="380" height="560" fill="none" stroke="#7d120d" stroke-width="6"/><rect x="980" y="250" width="420" height="8" fill="#fff" opacity=".3"/>`;
+ g+=[...'消火栓'].map((c,i)=>`<text x="1190" y="${430+i*150}" fill="#fff" font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="128" text-anchor="middle">${c}</text>`).join('');
+ g+=`<circle cx="1190" cy="160" r="150" fill="url(#lp)">${RM?'':'<animate attributeName="opacity" values="1;.55;1" dur="2.2s" repeatCount="indefinite"/>'}</circle><circle cx="1190" cy="160" r="38" fill="#ff4a3a"/><circle cx="1178" cy="148" r="12" fill="#ffd0c8"/>`;
+ g+=`<path d="M200 ${H1}V520a60 60 0 0 1 120 0V${H1}" fill="#c71f17"/><rect x="200" y="600" width="120" height="14" fill="#7d120d"/><rect x="236" y="440" width="48" height="30" fill="#222"/><path d="M284 455q90 0 90 120" stroke="#111" stroke-width="14" fill="none"/>`;
+ return g};
+const scenes=[city(),spray(),hyd()];
+const sl=document.getElementById('slides');
+sl.innerHTML=scenes.map((g,i)=>`<div class="slide"><svg viewBox="0 0 ${W1} ${H1}" preserveAspectRatio="xMidYMid slice">${g}</svg></div>`).join('');
+const sls=[...sl.children];let cur=0;
+const show=i=>{sls.forEach((e,k)=>{if(k===i){e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}else e.classList.remove('on')})};
+setTimeout(()=>{show(0);if(!RM)setInterval(()=>{cur=(cur+1)%sls.length;show(cur)},6000)},RM?0:1800);
+
+/* diagonal light streaks */
+const cv=document.getElementById('streaks'),cx=cv.getContext('2d');
+const cols=['#ff3b2f','#ff8a1f','#ffc629','#ffffff','#ff5a7a'];
+let SW=0,SH=0,st=[],t0=performance.now();
+const fit=()=>{const r=devicePixelRatio||1;SW=cv.clientWidth;SH=cv.clientHeight;cv.width=SW*r;cv.height=SH*r;cx.setTransform(r,0,0,r,0,0)};
+const ro=new ResizeObserver(fit);ro.observe(cv);fit();
+const add=()=>{const L=120+Math.random()*260,v=6+Math.random()*10;const along=Math.random()*(SW+SH);st.push({x:along<SW?along-SH*.2:-L,y:along<SW?-L:along-SW,L,v,c:cols[Math.random()*cols.length|0],w:Math.random()<.2?2:1})};
+const tick=now=>{const el=now-t0;cx.clearRect(0,0,SW,SH);
+ const rate=el<2200?.9:.05;if(Math.random()<rate)add();
+ st=st.filter(s=>s.x<SW+50&&s.y<SH+50);
+ for(const s of st){s.x+=s.v;s.y+=s.v;const k=s.L/Math.SQRT2;const gr=cx.createLinearGradient(s.x-k,s.y-k,s.x,s.y);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,s.c);cx.strokeStyle=gr;cx.lineWidth=s.w;cx.beginPath();cx.moveTo(s.x-k,s.y-k);cx.lineTo(s.x,s.y);cx.stroke()}
+ if(heroOn)requestAnimationFrame(tick);else running=false};
+let heroOn=true,running=false;
+const start=()=>{if(!running&&!RM){running=true;requestAnimationFrame(tick)}};
+const hio=new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;if(heroOn)start()});hio.observe(document.querySelector('.hero'));
+start();
+
+/* header turns solid after the hero */
+const hdr=document.querySelector('header');
+const onS=()=>hdr.classList.toggle('ontop',scrollY<innerHeight-80);onS();addEventListener('scroll',onS,{passive:true});
+
+/* scroll reveal */
+const groups=['.band .lbl','.band .h2','.band .lead','.about p','.card','.flow li','.works figure','.msg','.mvv>div','.co .two>div','.news li','.rec .in>*','form','.tel>div'];
+document.querySelectorAll(groups.join(',')).forEach(e=>{e.classList.add('rv');const sib=[...e.parentNode.children].filter(x=>x.classList.contains('rv'));e.style.setProperty('--d',Math.min(sib.indexOf(e),6)*.1+'s')});
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv,.wipe').forEach(e=>rio.observe(e));
+
+/* count-up numbers */
+const nums=[...document.querySelectorAll('.stats b')];
+nums.forEach(b=>{const t=b.firstChild;b.dataset.to=t.textContent.replace(/,/g,'');t.textContent='0'});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const t=e.target.firstChild,to=+e.target.dataset.to,t1=performance.now();
+ const step=n=>{const p=Math.min((n-t1)/1600,1),v=Math.round(to*(1-(1-p)**3));t.textContent=v.toLocaleString('ja-JP');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+nums.forEach(b=>cio.observe(b));
 
 /* about illustration */
 const cr=document.getElementById('crew');
