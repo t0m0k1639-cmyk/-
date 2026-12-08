@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エコー防災株式会社 試作サイト</title>
+<meta name="claude:search" content="エコー防災株式会社の公開情報をもとにした、ホームページのリニューアル試作です。黒い全画面のオープニングに光の線が走り、「命を守る、生活を守る、財産を守る。」の明朝体コピーが一文字ずつ現れます。事業内容、対応施設、会社概要、お知らせ、採用、お問い合わせを1ページにまとめています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a trustworthy corporate site, calm but confident
+   IDEA a building's fire-safety drawing: section view, red pipe lines, hydrant-box red
+   PICTURE full-width cross-section of a building with a red sprinkler main climbing through every floor
+   COLOUR white ground, hydrant red #d4231b dominant fields, charcoal #1c1e23 support, signal yellow accent
+   TYPE Zen Kaku Gothic New 900 display + Noto Sans JP text
+   LAYOUT laptop: title across the top-left, illustration full-bleed below; phone: title, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121317);--ink:light-dark(#1c1e23,#eef0f3);--mute:light-dark(#5b6068,#a7adb6);--red:#d4231b;--red2:light-dark(#b01b14,#ff5a4f);--char:#1c1e23;--soft:light-dark(#f6f3f1,#1b1d22);--line:light-dark(#e3dedb,#2c2f36);--yel:#ffc629;--card:light-dark(#fff,#191b20)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:900;line-height:1.25;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lbl{display:block;font:700 15px/1 "Zen Kaku Gothic New",sans-serif;color:var(--red2);margin-bottom:14px}
+.h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:24px}
+.lead{color:var(--mute);max-width:44em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#b01b14}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);transition:background .4s,color .4s,border-color .4s}
+header.ontop{background:transparent;color:#fff;border-color:transparent}
+header.ontop .logo small{color:rgba(255,255,255,.7)}
+header.ontop nav>a:not(.btn):hover{color:#ffc629}
+.hd{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 19px/1.1 "Zen Kaku Gothic New",sans-serif}
+.logo small{display:block;font:500 11px/1 "Noto Sans JP",sans-serif;color:var(--mute);margin-top:3px}
+nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--red2)}
+.menu{display:none;margin-left:auto;width:48px;height:48px;border:0;background:none;color:inherit;cursor:pointer}
+@media(max-width:860px){.menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 20px}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}nav .btn{margin-top:14px;justify-content:center}}
+/* hero: full-screen opening */
+.hero{position:relative;height:100svh;min-height:560px;background:#0c0d10;color:#fff;overflow:hidden;display:grid;place-items:center;text-align:center}
+.slides,.slide,.slide svg,#streaks{position:absolute;inset:0;width:100%;height:100%}
+.slide{opacity:0;transition:opacity 1.6s ease}
+.slide.on{opacity:1}
+.slide svg{transform-origin:60% 50%}
+.slide.on svg{animation:kb 7.5s linear forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.16)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(8,9,12,.35),rgba(8,9,12,.78));pointer-events:none;z-index:1}
+#streaks{z-index:2;pointer-events:none}
+.hero .hcopy{position:relative;z-index:3;padding:0 max(5vw,16px)}
+.hero h1{font:800 clamp(28px,7.6vw,84px)/1.3 "Shippori Mincho","Noto Serif JP",serif;letter-spacing:.04em;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.hero h1 .ln{display:block}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.45em) scale(1.25);animation:chIn .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.9s + var(--i)*.07s)}
+@keyframes chIn{to{opacity:1;transform:none}}
+.hero h1 em{font-style:normal;color:#ff4a3d}
+.hero .sub{margin:28px auto 0;max-width:34em;color:rgba(255,255,255,.85);opacity:0;animation:fadeUp 1s ease 2.6s forwards}
+.hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px;opacity:0;animation:fadeUp 1s ease 2.9s forwards}
+.hero .btn.ghost{color:#fff}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sd{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);font:500 13px/1 "Noto Sans JP",sans-serif;letter-spacing:.08em;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeUp 1s ease 3.2s forwards}
+.sd i{display:block;width:1px;height:64px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.sd i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:sdl 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes sdl{to{top:100%}}
+.curtain{position:absolute;inset:0;z-index:4;background:#0c0d10;pointer-events:none;animation:cur 1.2s ease .2s forwards}
+@keyframes cur{to{opacity:0;visibility:hidden}}
+/* stats strip */
+.stats{background:var(--red);color:#fff}
+.stats .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:24px}
+.stats b{display:block;font:900 clamp(34px,4vw,48px)/1 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+.stats b span{font-size:.45em;margin-left:4px}
+.stats div{border-left:2px solid rgba(255,255,255,.4);padding-left:18px}
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.about .fig{aspect-ratio:5/4;border-radius:6px;overflow:hidden;background:var(--char)}
+/* service */
+.svc{background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.card svg{width:56px;height:56px;display:block;margin-bottom:14px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px;margin:0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;counter-reset:f}
+.flow li{list-style:none;position:relative;padding:22px 20px 22px 0}
+.flow li::before{counter-increment:f;content:"STEP " counter(f);display:block;font:900 14px/1 "Zen Kaku Gothic New",sans-serif;color:var(--red2);margin-bottom:12px}
+.flow li::after{content:"";position:absolute;top:28px;left:76px;right:16px;height:2px;background:var(--red);opacity:.35}
+.flow li:last-child::after{display:none}
+.flow h3{font-size:19px;margin-bottom:6px}
+.flow p{font-size:15px;color:var(--mute);margin:0}
+.flow{padding:0}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow li{border-left:2px solid var(--red);padding:4px 0 22px 20px}.flow li::after{display:none}}
+/* works */
+.works .grid3 figure{margin:0}
+.works .thumb{aspect-ratio:4/3;border-radius:6px;overflow:hidden}
+.works figcaption{padding-top:12px}
+.works figcaption b{display:block;font-size:17px}
+.works figcaption span{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--red2);border:1px solid currentColor;border-radius:999px;padding:0 10px;margin-right:8px}
+/* company */
+.co{background:var(--char);color:#eef0f3}
+.co .lbl{color:#ff6b61}
+.co .lead{color:#b9bec6}
+.mvv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:40px 0 56px;background:#33363d}
+.mvv div{background:var(--char);padding:28px 24px}
+.mvv h3{font-size:15px;color:#ff6b61;margin-bottom:10px}
+.mvv p{font:700 20px/1.5 "Zen Kaku Gothic New",sans-serif;margin:0}
+@media(max-width:760px){.mvv{grid-template-columns:1fr}}
+.msg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.msg .sig{font-weight:700;margin-top:18px}
+@media(max-width:760px){.msg{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
+th{width:9em;white-space:nowrap;font-weight:700}
+.hist td:first-child{white-space:nowrap;font-weight:700;color:#ff6b61;width:7em}
+@media(max-width:600px){th{width:6.5em}th,td{padding:10px 6px}}
+/* news */
+.news ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.news li{display:grid;grid-template-columns:7em 7em minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.news time{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+@media(max-width:600px){.news li{grid-template-columns:auto 1fr}.news li span:last-child{grid-column:1/-1}}
+/* recruit */
+.rec{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.rec .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.rec .lbl{color:#fff;opacity:.85}
+.rec .btn{background:#fff;color:var(--red)}
+.rec ul{margin:0;padding-left:1.2em}
+@media(max-width:760px){.rec .in{grid-template-columns:1fr}}
+/* contact */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+label i{font-style:normal;color:var(--red2);margin-left:4px;font-size:13px}
+input,select,textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-height:48px}
+textarea{min-height:140px;resize:vertical}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+.tel{display:grid;gap:14px;align-content:start}
+.tel div{border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.tel b{display:block;font:900 24px/1.2 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+.tel span{font-size:14px;color:var(--mute)}
+.done{display:none;grid-column:1/-1;padding:16px;border-radius:6px;background:var(--soft);border-left:4px solid var(--red)}
+.ct{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+footer{background:var(--char);color:#c9cdd3;padding:48px max(5vw,16px) 28px}
+footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+footer .logo{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0;position:static;flex-direction:row;background:none;border:0;padding:0}
+footer nav a{border:0;padding:0}
+.copy{max-width:1240px;margin:32px auto 0;font-size:13px;color:#8d939c;border-top:1px solid #33363d;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+/* scroll reveal (only when script runs) */
+.js .rv{opacity:0;transform:translateY(48px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.on{opacity:1;transform:none}
+.js .wipe{clip-path:polygon(0 0,0 0,0 100%,0 100%);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1);transition-delay:var(--d,0s)}
+.js .wipe.on{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.about .fig{clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.js .about .fig.wipe.on{clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.lbl{display:flex;align-items:center;gap:12px;font-size:clamp(18px,2vw,24px);letter-spacing:.06em}
+.lbl::before{content:"";width:40px;height:2px;background:currentColor;transform-origin:left;transition:transform .8s ease .2s}
+.js .lbl.rv:not(.on)::before{transform:scaleX(0)}
+.card{transition:transform .35s,box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 14px 30px -18px rgba(212,35,27,.6)}
+.works .thumb svg{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.works figure:hover .thumb svg{transform:scale(1.08)}
+.band.svc,.band.co{clip-path:polygon(0 0,100% 40px,100% 100%,0 100%);padding-top:calc(clamp(56px,7vw,104px) + 30px)}
+.stats{position:relative;overflow:hidden}
+.stats::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);transform:translateX(-100%);animation:shine 5s ease-in-out 3.5s infinite}
+@keyframes shine{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+/* fixed recruit badge */
+.rbadge{position:fixed;right:0;bottom:0;z-index:25;display:grid;place-items:center;gap:6px;width:230px;padding:16px 18px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#d4231b,#ff7a1a,#ffc629,#d4231b);background-size:300% 100%;animation:grad 6s linear infinite;transition:transform .3s}
+.rbadge:hover{transform:translateY(-4px)}
+.rbadge b{font:900 26px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.12em}
+.rbadge span{background:#fff;color:#1c1e23;font-size:13px;font-weight:700;padding:4px 0;width:100%;text-align:center}
+@keyframes grad{to{background-position:300% 0}}
+@media(max-width:600px){.rbadge{left:0;width:auto;grid-auto-flow:column;padding:10px 16px}.rbadge b{font-size:20px}.rbadge span{width:auto;padding:4px 14px}footer{padding-bottom:90px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="logo" href="#top" aria-label="エコー防災 トップへ">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="#d4231b"/><path d="M18 6c5 6 8 10 8 15a8 8 0 0 1-16 0c0-3 1.5-5.5 3-7 0 3 1.5 5 3.5 5-1.5-5 0-9 1.5-13z" fill="#fff"/></svg>
+      <span>エコー防災株式会社<small>防火・消防用設備のトータルサポート</small></span>
+    </a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="gnav" aria-label="メニュー">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <nav id="gnav">
+      <a href="#about">私たちについて</a>
+      <a href="#service">事業内容</a>
+      <a href="#works">対応施設</a>
+      <a href="#company">会社情報</a>
+      <a href="#recruit">採用情報</a>
+      <a class="btn" href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="トップ">
+  <div class="slides" id="slides" aria-hidden="true"></div>
+  <canvas id="streaks" aria-hidden="true"></canvas>
+  <div class="hcopy">
+    <h1 id="hl"><span class="ln"><em>命</em>を守る、<em>生活</em>を守る、</span><span class="ln"><em>財産</em>を守る。</span></h1>
+    <p class="sub">私たちは本当の安心を考えています。<br>1977年の創立以来、防火・消防用設備の設計・施工から点検・補修工事までトータルにサポートしています。</p>
+    <div class="cta"><a class="btn" href="#contact">ご相談はこちら</a><a class="btn ghost" href="#about">私たちについて</a></div>
+  </div>
+  <a class="sd" href="#about">Scroll Down<i></i></a>
+  <div class="curtain"></div>
+</section>
+
+<section class="stats band" aria-label="数字で見る">
+  <div class="in">
+    <div><b data-plain="1">1977<span>年</span></b>創立</div>
+    <div><b>49<span>年</span></b>創立からの歩み</div>
+    <div><b>3,000<span>万円</span></b>資本金</div>
+    <div><b data-plain="1">9:00〜17:00</b>お問い合わせ受付（平日）</div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="in two">
+    <div>
+      <span class="lbl">About</span>
+      <h2 class="h2">防災のエキスパートとして、<br>トータルにサポートします</h2>
+      <p>エコー防災は1977年の創立以来、火災から人命、生活、財産を守るために、防火・消防用設備の設計・施工から販売、点検・整備まで一貫して取り組んでいます。</p>
+      <p>建物の防災計画では、図面の段階から消防署への届出、完成検査までを担当。消防設備士をはじめとする有資格者が、設備が確実に働く状態を守り続けます。</p>
+    </div>
+    <div class="fig wipe"><svg id="crew" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label="ヘルメット姿の作業員が天井の配管を点検するイラスト"></svg></div>
+  </div>
+</section>
+
+<section class="band svc" id="service">
+  <div class="in">
+    <span class="lbl">Service</span>
+    <h2 class="h2">設計・施工から補修工事まで、<br>一貫してお任せください</h2>
+    <p class="lead">スプリンクラー設備や不活性ガス消火設備など、幅広い防災設備に対応しています。消火器の販売や、期限が切れた消火器のリサイクルも承ります。</p>
+    <div class="grid3" id="svcGrid"></div>
+    <ol class="flow">
+      <li><h3>ご相談</h3><p>お電話またはフォームから、建物の概要やお困りごとをお聞かせください。</p></li>
+      <li><h3>設計・届出</h3><p>図面を作成し、消防署への届出などの手続きを進めます。</p></li>
+      <li><h3>施工・検査</h3><p>設備を施工し、完成検査まで責任を持って対応します。</p></li>
+      <li><h3>点検・補修</h3><p>法定点検と報告、必要な補修・改修工事で設備を守り続けます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band works" id="works">
+  <div class="in">
+    <span class="lbl">Field</span>
+    <h2 class="h2">さまざまな施設の安全を<br>支えています</h2>
+    <p class="lead">ショッピングモールやオフィスビルをはじめ、プラントや工場の消火設備まで。施設の用途に合わせた点検・工事を行っています。</p>
+    <div class="grid3" id="workGrid"></div>
+  </div>
+</section>
+
+<section class="band co" id="company">
+  <div class="in">
+    <span class="lbl">Company</span>
+    <div class="msg">
+      <h2 class="h2">私たちは、<br>本当の安心を考えています。</h2>
+      <div>
+        <p class="lead">消防用設備は、ふだんは目立たない存在です。けれども、いざという時に確実に働かなければ意味がありません。エコー防災は、設計から施工、点検、補修までを一貫して担うことで、建物を利用するすべての人の安心を守ります。</p>
+      </div>
+    </div>
+    <div class="mvv">
+      <div><h3>命を守る</h3><p>火災の初期に確実に作動する設備で、人命を守ります。</p></div>
+      <div><h3>生活を守る</h3><p>点検と補修で、毎日を過ごす建物の安全を保ちます。</p></div>
+      <div><h3>財産を守る</h3><p>建物と大切な資産を、火災の被害から守ります。</p></div>
+    </div>
+    <div class="two" style="align-items:start">
+      <div>
+        <h3 style="font-size:22px;margin-bottom:12px">会社概要</h3>
+        <table style="--line:#33363d"><tbody id="prof"></tbody></table>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:12px">沿革</h3>
+        <table class="hist" style="--line:#33363d"><tbody id="hist"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band news" id="news">
+  <div class="in">
+    <span class="lbl">News</span>
+    <h2 class="h2">お知らせ</h2>
+    <ul id="newsList"></ul>
+  </div>
+</section>
+
+<section class="band rec" id="recruit">
+  <div class="in">
+    <div>
+      <span class="lbl">Recruit</span>
+      <h2 class="h2">消防設備の基礎から、<br>一緒に学びませんか。</h2>
+      <p>未経験の方も、消防設備の基礎から教えます。資格取得支援制度があり、少人数だからこそ任せてもらえる仕事がたくさんあります。</p>
+      <a class="btn" href="#contact">採用について問い合わせる</a>
+    </div>
+    <ul>
+      <li>メンテナンススタッフ（未経験歓迎）</li>
+      <li>新卒採用（マイナビ2027にて募集中）</li>
+      <li>資格取得支援制度あり</li>
+      <li>転勤なし・直行直帰OK</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="in">
+    <span class="lbl">Contact</span>
+    <h2 class="h2">お問い合わせ</h2>
+    <div class="ct">
+      <form id="form" novalidate>
+        <div><label for="f-name">お名前<i>必須</i></label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-co">会社名</label><input id="f-co" name="company" autocomplete="organization"></div>
+        <div><label for="f-mail">メールアドレス<i>必須</i></label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="f-kind">ご用件</label><select id="f-kind" name="kind"><option>設備工事のご相談</option><option>点検・整備のご依頼</option><option>消火器の購入・リサイクル</option><option>採用について</option><option>その他</option></select></div>
+        <div class="full"><label for="f-msg">内容<i>必須</i></label><textarea id="f-msg" name="message" required placeholder="建物の種類、所在地、ご希望の時期などをお書きください"></textarea></div>
+        <div class="full"><button class="btn" type="submit">内容を確認して送信</button></div>
+        <p class="done" id="done" role="status"></p>
+      </form>
+      <div class="tel">
+        <div><span>お電話でのお問い合わせ（代表）</span><b>03-3249-1391</b><span>平日 9:00〜17:00</span></div>
+        <div><span>FAX</span><b>03-3249-1393</b></div>
+        <div><span>所在地</span><p style="margin:4px 0 0">〒103-0002　東京都中央区日本橋馬喰町2-7-13 ミリナービル4F</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <div>
+      <a class="logo" href="#top"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="#d4231b"/><path d="M18 6c5 6 8 10 8 15a8 8 0 0 1-16 0c0-3 1.5-5.5 3-7 0 3 1.5 5 3.5 5-1.5-5 0-9 1.5-13z" fill="#fff"/></svg><span>エコー防災株式会社</span></a>
+      <p style="margin-top:12px;font-size:14px">〒103-0002 東京都中央区日本橋馬喰町2-7-13 ミリナービル4F<br>TEL 03-3249-1391（代）／ FAX 03-3249-1393</p>
+    </div>
+    <nav aria-label="フッター">
+      <a href="#about">私たちについて</a><a href="#service">事業内容</a><a href="#works">対応施設</a><a href="#company">会社情報</a><a href="#news">お知らせ</a><a href="#recruit">採用情報</a><a href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+  <div class="copy"><span>© エコー防災株式会社</span><span>公開情報をもとに作成したリニューアル試作です（公式サイトではありません）。</span></div>
+</footer>
+<a class="rbadge" href="#recruit"><b>RECRUIT</b><span>採用情報を見る</span></a>
+
+<script>
+{
+const R='#d4231b';
+const svcs=[
+ ['屋内消火栓設備','初期消火のための消火栓設備の設計・施工、点検・整備を行います。','M18 8h20v40H18z|M24 20a4 4 0 1 0 8 0a4 4 0 1 0-8 0|M22 32h12M22 38h12'],
+ ['スプリンクラー設備','火災を感知して自動で放水する設備を、建物に合わせて施工します。','M28 8v16|M20 24h16|M24 30l-4 8M28 30v10M32 30l4 8'],
+ ['泡消火設備','駐車場や工場など、油火災のおそれがある場所に適した設備です。','M14 36a8 8 0 0 1 8-8a10 10 0 0 1 18 2a7 7 0 0 1 0 14H20a6 6 0 0 1-6-8z'],
+ ['不活性ガス消火設備','電気室やサーバー室など、水を使えない場所を守る設備です。','M20 14h16v32H20z|M24 10h8v4h-8z|M28 22v12'],
+ ['自動火災報知設備','煙や熱をいち早く感知し、建物全体に火災を知らせます。','M28 12a12 12 0 0 1 12 12v8H16v-8a12 12 0 0 1 12-12z|M14 36h28|M24 42h8'],
+ ['消火器の販売・リサイクル','各種消火器の販売と、期限が切れた消火器のリサイクルを承ります。','M22 18h12v28H22z|M26 12h4v6h-4z|M30 14h8v6']
+];
+const ico=d=>`<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="10" fill="${R}" opacity=".1"/>${d.split('|').map(p=>`<path d="${p}" fill="none" stroke="${R}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`;
+document.getElementById('svcGrid').innerHTML=svcs.map(s=>`<div class="card">${ico(s[2])}<h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const works=[
+ ['ショッピングモール','多くの人が集まる商業施設','点検・工事',['#d4231b','#8c1610'],5],
+ ['オフィスビル','テナントが入るビル全般','点検・工事',['#1c1e23','#3a3e46'],9],
+ ['プラント・工場','大規模な消火設備','点検・工事',['#e0a21a','#a8740b'],2]
+];
+const thumb=(c,f,i)=>{let s=i*977+13;const rnd=()=>(s=s*16807%2147483647)/2147483647;let bld='';const w=120+rnd()*60,h=40+f*18,x=200-w/2;bld+=`<rect x="${x}" y="${240-h}" width="${w}" height="${h}" fill="#fff" opacity=".95"/><rect x="${x+w}" y="${246-h}" width="18" height="${h-6}" fill="#000" opacity=".18"/>`;for(let r=0;r<f;r++)for(let k=0;k<5;k++)bld+=`<rect x="${x+10+k*(w-20)/5}" y="${248-h+r*18}" width="${(w-20)/5-6}" height="9" fill="${c[1]}" opacity="${.35+rnd()*.5}"/>`;return `<svg viewBox="0 0 400 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${c[0]}"/><circle cx="330" cy="70" r="90" fill="#fff" opacity=".07"/><rect x="0" y="240" width="400" height="60" fill="${c[1]}"/>${bld}<path d="M${x-8} ${244-h}H${x+w+8}" stroke="${R}" stroke-width="5"/></svg>`};
+document.getElementById('workGrid').innerHTML=works.map((w,i)=>`<figure><div class="thumb">${thumb(w[3],w[4],i)}</div><figcaption><b>${w[0]}</b><span>${w[1]}</span></figcaption></figure>`).join('');
+
+const prof=[['会社名','エコー防災株式会社'],['所在地','〒103-0002 東京都中央区日本橋馬喰町2-7-13 ミリナービル4F'],['電話','03-3249-1391（代）'],['FAX','03-3249-1393'],['創立','1977年7月'],['資本金','3,000万円'],['代表者','（要確認）'],['事業内容','消防用設備の設計・施工・保守・管理、各種消火設備の機器販売'],['建設業許可','東京都知事許可（般）第090394号　消防施設工事業'],['関連会社','株式会社マイスターエンジニアリング（業務資本提携）']];
+document.getElementById('prof').innerHTML=prof.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+const hist=[['1977年7月','エコー防災株式会社を創立'],['2017年9月','ホームページをリニューアル'],['2018年10月','株式会社マイスターエンジニアリングと業務資本提携'],['2022年3月','マイナビでの新卒採用の募集を開始']];
+document.getElementById('hist').innerHTML=hist.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+const news=[['2026.03.01','採用','マイナビ2027にて新卒採用の募集を開始しました。'],['2025.03.03','採用','マイナビ2026にて新卒採用の募集を開始しました。'],['2023.03.01','お知らせ','適格請求書発行事業者登録番号のご通知について'],['2019.01.16','お知らせ','「法定公告」ページを追加しました。'],['2018.10.23','お知らせ','株式会社マイスターエンジニアリングの業務資本提携。']];
+document.getElementById('newsList').innerHTML=news.map(n=>`<li><time>${n[0]}</time><span class="tag">${n[1]}</span><span>${n[2]}</span></li>`).join('');
+
+document.documentElement.classList.add('js');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* headline: split into letters */
+let ci=0;
+const split=n=>{for(const k of [...n.childNodes]){if(k.nodeType===3){const f=document.createDocumentFragment();for(const t of k.textContent){const sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--i',ci++);sp.textContent=t;f.appendChild(sp)}k.replaceWith(f)}else split(k)}};
+const hl=document.getElementById('hl');hl.setAttribute('aria-label',hl.textContent);split(hl);
+
+/* hero background scenes (illustrated stand-ins for photos) */
+let sd=11;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
+const W1=1600,H1=900;
+const city=()=>{let g=`<defs><linearGradient id="nk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f1e"/><stop offset=".7" stop-color="#3a1a22"/><stop offset="1" stop-color="#6b2420"/></linearGradient><radialGradient id="mn"><stop offset="0" stop-color="#ffe9c2" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9c2" stop-opacity="0"/></radialGradient></defs><rect width="${W1}" height="${H1}" fill="url(#nk)"/><circle cx="1250" cy="200" r="160" fill="url(#mn)"/><circle cx="1250" cy="200" r="46" fill="#fff4dc"/>`;
+ [['#1d1f2e',.45,520],['#14151f',.7,380],['#0a0b10',1,260]].forEach(([c,o,base],L)=>{let x=-40;while(x<W1){const w=80+rr()*140,h=base+rr()*(330-L*40);const y=H1-h;g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+  if(L>0)for(let yy=y+18;yy<H1-20;yy+=26)for(let xx=x+12;xx<x+w-16;xx+=22)if(rr()<.32)g+=`<rect x="${xx}" y="${yy}" width="10" height="12" fill="${rr()<.12?'#ff5a3c':'#ffd27a'}" opacity="${(.35+rr()*.6)*o}"/>`;
+  if(L===2&&rr()<.4)g+=`<circle cx="${x+w/2}" cy="${y-8}" r="5" fill="#ff2a1a"><animate attributeName="opacity" values="1;.15;1" dur="1.6s" repeatCount="indefinite"/></circle>`;x+=w+6}});
+ return g};
+const spray=()=>{let g=`<defs><radialGradient id="bg2" cx=".5" cy=".35"><stop offset="0" stop-color="#3a2a26"/><stop offset="1" stop-color="#0c0d10"/></radialGradient><linearGradient id="pp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset=".5" stop-color="#d4231b"/><stop offset="1" stop-color="#7d120d"/></linearGradient><linearGradient id="br" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".5" stop-color="#f1d27a"/><stop offset="1" stop-color="#7a5a20"/></linearGradient><radialGradient id="cone" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#bfe3ff" stop-opacity=".35"/><stop offset="1" stop-color="#bfe3ff" stop-opacity="0"/></radialGradient></defs><rect width="${W1}" height="${H1}" fill="url(#bg2)"/><rect width="${W1}" height="170" fill="#16171b"/><rect y="168" width="${W1}" height="4" fill="#2b2d33"/>`;
+ g+=`<rect y="96" width="${W1}" height="46" fill="url(#pp)"/><rect y="100" width="${W1}" height="6" fill="#fff" opacity=".25"/>`;
+ for(const x of [260,1340])g+=`<rect x="${x-14}" y="90" width="28" height="58" fill="#5d0d09"/>`;
+ g+=`<path d="M700 335L900 335L1300 ${H1}L300 ${H1}z" fill="url(#cone)"/>`;
+ g+=`<rect x="784" y="142" width="32" height="80" fill="url(#pp)"/><path d="M770 222h60l-8 28h-44z" fill="url(#br)"/><path d="M786 250l-6 70M814 250l6 70" stroke="url(#br)" stroke-width="9" stroke-linecap="round"/><ellipse cx="800" cy="300" rx="8" ry="20" fill="#e8362a" opacity=".9"/><ellipse cx="800" cy="328" rx="96" ry="12" fill="url(#br)"/>`;
+ for(let i=0;i<70;i++){const a=(-75+rr()*150)*Math.PI/180,L=420+rr()*520,x2=800+Math.sin(a)*L,y2=335+Math.cos(a)*L*.95;const d=8+rr()*30;g+=`<path d="M${800+Math.sin(a)*60} ${335+Math.cos(a)*40}L${x2.toFixed(0)} ${y2.toFixed(0)}" stroke="#d6eeff" stroke-opacity="${(.15+rr()*.45).toFixed(2)}" stroke-width="${(1+rr()*2.4).toFixed(1)}" stroke-dasharray="${d} ${d*1.6}" stroke-linecap="round">${RM?'':`<animate attributeName="stroke-dashoffset" from="0" to="${-d*2.6*4}" dur="${(.8+rr()*.8).toFixed(2)}s" repeatCount="indefinite"/>`}</path>`}
+ return g};
+const hyd=()=>{let g=`<defs><linearGradient id="wl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4c52"/><stop offset="1" stop-color="#16171b"/></linearGradient><linearGradient id="bx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0352a"/><stop offset="1" stop-color="#9c160f"/></linearGradient><radialGradient id="lp"><stop offset="0" stop-color="#ff3a2a" stop-opacity=".95"/><stop offset=".25" stop-color="#ff3a2a" stop-opacity=".45"/><stop offset="1" stop-color="#ff3a2a" stop-opacity="0"/></radialGradient></defs><rect width="${W1}" height="${H1}" fill="url(#wl)"/>`;
+ for(let i=0;i<40;i++)g+=`<rect x="${(rr()*W1).toFixed(0)}" y="${(rr()*H1).toFixed(0)}" width="${(40+rr()*160).toFixed(0)}" height="2" fill="#fff" opacity="${(rr()*.05).toFixed(3)}"/>`;
+ g+=`<rect x="980" y="250" width="420" height="600" fill="#0c0d10" opacity=".5" transform="translate(26 22)"/><rect x="980" y="250" width="420" height="600" fill="url(#bx)"/><rect x="1000" y="270" width="380" height="560" fill="none" stroke="#7d120d" stroke-width="6"/><rect x="980" y="250" width="420" height="8" fill="#fff" opacity=".3"/>`;
+ g+=[...'消火栓'].map((c,i)=>`<text x="1190" y="${430+i*150}" fill="#fff" font-family="Zen Kaku Gothic New,sans-serif" font-weight="900" font-size="128" text-anchor="middle">${c}</text>`).join('');
+ g+=`<circle cx="1190" cy="160" r="150" fill="url(#lp)">${RM?'':'<animate attributeName="opacity" values="1;.55;1" dur="2.2s" repeatCount="indefinite"/>'}</circle><circle cx="1190" cy="160" r="38" fill="#ff4a3a"/><circle cx="1178" cy="148" r="12" fill="#ffd0c8"/>`;
+ g+=`<path d="M200 ${H1}V520a60 60 0 0 1 120 0V${H1}" fill="#c71f17"/><rect x="200" y="600" width="120" height="14" fill="#7d120d"/><rect x="236" y="440" width="48" height="30" fill="#222"/><path d="M284 455q90 0 90 120" stroke="#111" stroke-width="14" fill="none"/>`;
+ return g};
+const scenes=[city(),spray(),hyd()];
+const sl=document.getElementById('slides');
+sl.innerHTML=scenes.map((g,i)=>`<div class="slide"><svg viewBox="0 0 ${W1} ${H1}" preserveAspectRatio="xMidYMid slice">${g}</svg></div>`).join('');
+const sls=[...sl.children];let cur=0;
+const show=i=>{sls.forEach((e,k)=>{if(k===i){e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}else e.classList.remove('on')})};
+setTimeout(()=>{show(0);if(!RM)setInterval(()=>{cur=(cur+1)%sls.length;show(cur)},6000)},RM?0:1800);
+
+/* diagonal light streaks */
+const cv=document.getElementById('streaks'),cx=cv.getContext('2d');
+const cols=['#ff3b2f','#ff8a1f','#ffc629','#ffffff','#ff5a7a'];
+let SW=0,SH=0,st=[],t0=performance.now();
+const fit=()=>{const r=devicePixelRatio||1;SW=cv.clientWidth;SH=cv.clientHeight;cv.width=SW*r;cv.height=SH*r;cx.setTransform(r,0,0,r,0,0)};
+const ro=new ResizeObserver(fit);ro.observe(cv);fit();
+const add=()=>{const L=120+Math.random()*260,v=6+Math.random()*10;const along=Math.random()*(SW+SH);st.push({x:along<SW?along-SH*.2:-L,y:along<SW?-L:along-SW,L,v,c:cols[Math.random()*cols.length|0],w:Math.random()<.2?2:1})};
+const tick=now=>{const el=now-t0;cx.clearRect(0,0,SW,SH);
+ const rate=el<2200?.9:.05;if(Math.random()<rate)add();
+ st=st.filter(s=>s.x<SW+50&&s.y<SH+50);
+ for(const s of st){s.x+=s.v;s.y+=s.v;const k=s.L/Math.SQRT2;const gr=cx.createLinearGradient(s.x-k,s.y-k,s.x,s.y);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,s.c);cx.strokeStyle=gr;cx.lineWidth=s.w;cx.beginPath();cx.moveTo(s.x-k,s.y-k);cx.lineTo(s.x,s.y);cx.stroke()}
+ if(heroOn)requestAnimationFrame(tick);else running=false};
+let heroOn=true,running=false;
+const start=()=>{if(!running&&!RM){running=true;requestAnimationFrame(tick)}};
+const hio=new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;if(heroOn)start()});hio.observe(document.querySelector('.hero'));
+start();
+
+/* header turns solid after the hero */
+const hdr=document.querySelector('header');
+const onS=()=>hdr.classList.toggle('ontop',scrollY<innerHeight-80);onS();addEventListener('scroll',onS,{passive:true});
+
+/* scroll reveal */
+const groups=['.band .lbl','.band .h2','.band .lead','.about p','.card','.flow li','.works figure','.msg','.mvv>div','.co .two>div','.news li','.rec .in>*','form','.tel>div'];
+document.querySelectorAll(groups.join(',')).forEach(e=>{e.classList.add('rv');const sib=[...e.parentNode.children].filter(x=>x.classList.contains('rv'));e.style.setProperty('--d',Math.min(sib.indexOf(e),6)*.1+'s')});
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv,.wipe').forEach(e=>rio.observe(e));
+
+/* count-up numbers */
+const nums=[...document.querySelectorAll('.stats b')];
+nums.forEach(b=>{const t=b.firstChild,raw=t.textContent;if(!/^[\d,]+$/.test(raw)){b.dataset.skip=1;return}b.dataset.to=raw.replace(/,/g,'');if(b.dataset.plain)b.dataset.from=Math.round(+b.dataset.to*.97);t.textContent=b.dataset.from||'0'});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);if(e.target.dataset.skip)return;const t=e.target.firstChild,to=+e.target.dataset.to,fr=+(e.target.dataset.from||0),pl=e.target.dataset.plain,t1=performance.now();
+ const step=n=>{const p=Math.min((n-t1)/1600,1),v=Math.round(fr+(to-fr)*(1-(1-p)**3));t.textContent=pl?String(v):v.toLocaleString('ja-JP');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+nums.forEach(b=>cio.observe(b));
+
+/* about illustration */
+const cr=document.getElementById('crew');
+let c='<rect width="500" height="400" fill="#1c1e23"/><rect y="0" width="500" height="70" fill="#2a2d33"/>';
+c+=`<path d="M0 70H500" stroke="${R}" stroke-width="12"/><path d="M120 70v30M300 70v30" stroke="${R}" stroke-width="6"/><path d="M108 102h24M288 102h24" stroke="#eef0f3" stroke-width="5"/>`;
+c+='<rect x="170" y="300" width="120" height="100" fill="#3a3e46"/><path d="M180 300l30-110M280 300l-30-110" stroke="#8a8f98" stroke-width="8"/><path d="M196 250h68M186 280h88" stroke="#8a8f98" stroke-width="6"/>';
+c+=`<rect x="205" y="150" width="56" height="80" rx="14" fill="#f3f1ee"/><rect x="205" y="186" width="56" height="10" fill="${R}"/>`;
+c+='<circle cx="233" cy="128" r="22" fill="#e8b996"/>';
+c+='<path d="M207 124a26 26 0 0 1 52 0z" fill="#ffc629"/><rect x="203" y="120" width="60" height="7" rx="3" fill="#e0a21a"/>';
+c+='<path d="M255 165l40-60" stroke="#f3f1ee" stroke-width="14" stroke-linecap="round"/><circle cx="298" cy="100" r="9" fill="#e8b996"/>';
+c+='<rect x="340" y="250" width="110" height="150" fill="#2a2d33"/><rect x="356" y="270" width="78" height="60" fill="'+R+'"/><circle cx="395" cy="300" r="16" fill="#fff"/><circle cx="395" cy="300" r="7" fill="'+R+'"/>';
+cr.innerHTML=c;
+
+/* mobile menu */
+const mb=document.getElementById('menuBtn'),nv=document.getElementById('gnav');
+mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',e=>{if(e.target.closest('a')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+
+/* contact form (sample: nothing is sent) */
+const fm=document.getElementById('form'),dn=document.getElementById('done');
+fm.addEventListener('submit',e=>{e.preventDefault();
+ const miss=[...fm.querySelectorAll('[required]')].filter(i=>!i.value.trim()||(i.type==='email'&&!i.checkValidity()));
+ fm.querySelectorAll('[required]').forEach(i=>i.style.borderColor='');
+ dn.style.display='block';
+ if(miss.length){miss.forEach(i=>i.style.borderColor=R);dn.textContent='必須項目を入力してください（赤枠の項目）。';miss[0].focus();return}
+ dn.textContent='入力内容を確認しました。これは見本ページのため、実際には送信されません。';
+});
+}
+</script>
+</body>
+</html>
