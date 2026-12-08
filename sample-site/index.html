@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ソラノ防災設備 見本サイト</title>
+<meta name="claude:search" content="架空の消火設備会社「ソラノ防災設備」の企業ホームページ見本です。縦に長い1ページ構成で、事業内容、施工の流れ、実績、会社概要、沿革、お知らせ、採用、お問い合わせフォームまでを掲載しています。赤と白、チャコールを基調に、建物の断面とスプリンクラー配管のイラストをメインビジュアルにしたコーポレートサイトのテンプレートです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a trustworthy corporate site, calm but confident
+   IDEA a building's fire-safety drawing: section view, red pipe lines, hydrant-box red
+   PICTURE full-width cross-section of a building with a red sprinkler main climbing through every floor
+   COLOUR white ground, hydrant red #d4231b dominant fields, charcoal #1c1e23 support, signal yellow accent
+   TYPE Zen Kaku Gothic New 900 display + Noto Sans JP text
+   LAYOUT laptop: title across the top-left, illustration full-bleed below; phone: title, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121317);--ink:light-dark(#1c1e23,#eef0f3);--mute:light-dark(#5b6068,#a7adb6);--red:#d4231b;--red2:light-dark(#b01b14,#ff5a4f);--char:#1c1e23;--soft:light-dark(#f6f3f1,#1b1d22);--line:light-dark(#e3dedb,#2c2f36);--yel:#ffc629;--card:light-dark(#fff,#191b20)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:900;line-height:1.25;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lbl{display:block;font:700 15px/1 "Zen Kaku Gothic New",sans-serif;color:var(--red2);margin-bottom:14px}
+.h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:24px}
+.lead{color:var(--mute);max-width:44em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#b01b14}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 19px/1.1 "Zen Kaku Gothic New",sans-serif}
+.logo small{display:block;font:500 11px/1 "Noto Sans JP",sans-serif;color:var(--mute);margin-top:3px}
+nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--red2)}
+.menu{display:none;margin-left:auto;width:48px;height:48px;border:0;background:none;color:inherit;cursor:pointer}
+@media(max-width:860px){.menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 20px}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}nav .btn{margin-top:14px;justify-content:center}}
+/* hero */
+.hero{background:linear-gradient(var(--bg) 0 58%,var(--soft) 58%);padding-top:clamp(40px,6vw,80px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.hero h1{font-size:clamp(34px,5.4vw,68px);line-height:1.12}
+.hero h1 em{font-style:normal;color:var(--red2)}
+.hero .side p{color:var(--mute);margin-bottom:20px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.scene{display:block;width:100%;height:clamp(260px,34vw,440px);margin-top:clamp(24px,4vw,48px)}
+@media(max-width:700px){.hero .top{grid-template-columns:1fr}}
+/* stats strip */
+.stats{background:var(--red);color:#fff}
+.stats .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:24px}
+.stats b{display:block;font:900 clamp(34px,4vw,48px)/1 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+.stats b span{font-size:.45em;margin-left:4px}
+.stats div{border-left:2px solid rgba(255,255,255,.4);padding-left:18px}
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.about .fig{aspect-ratio:5/4;border-radius:6px;overflow:hidden;background:var(--char)}
+/* service */
+.svc{background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.card svg{width:56px;height:56px;display:block;margin-bottom:14px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px;margin:0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;counter-reset:f}
+.flow li{list-style:none;position:relative;padding:22px 20px 22px 0}
+.flow li::before{counter-increment:f;content:"STEP " counter(f);display:block;font:900 14px/1 "Zen Kaku Gothic New",sans-serif;color:var(--red2);margin-bottom:12px}
+.flow li::after{content:"";position:absolute;top:28px;left:76px;right:16px;height:2px;background:var(--red);opacity:.35}
+.flow li:last-child::after{display:none}
+.flow h3{font-size:19px;margin-bottom:6px}
+.flow p{font-size:15px;color:var(--mute);margin:0}
+.flow{padding:0}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow li{border-left:2px solid var(--red);padding:4px 0 22px 20px}.flow li::after{display:none}}
+/* works */
+.works .grid3 figure{margin:0}
+.works .thumb{aspect-ratio:4/3;border-radius:6px;overflow:hidden}
+.works figcaption{padding-top:12px}
+.works figcaption b{display:block;font-size:17px}
+.works figcaption span{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--red2);border:1px solid currentColor;border-radius:999px;padding:0 10px;margin-right:8px}
+/* company */
+.co{background:var(--char);color:#eef0f3}
+.co .lbl{color:#ff6b61}
+.co .lead{color:#b9bec6}
+.mvv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:40px 0 56px;background:#33363d}
+.mvv div{background:var(--char);padding:28px 24px}
+.mvv h3{font-size:15px;color:#ff6b61;margin-bottom:10px}
+.mvv p{font:700 20px/1.5 "Zen Kaku Gothic New",sans-serif;margin:0}
+@media(max-width:760px){.mvv{grid-template-columns:1fr}}
+.msg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.msg .sig{font-weight:700;margin-top:18px}
+@media(max-width:760px){.msg{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
+th{width:9em;white-space:nowrap;font-weight:700}
+.hist td:first-child{white-space:nowrap;font-weight:700;color:#ff6b61;width:7em}
+@media(max-width:600px){th{width:6.5em}th,td{padding:10px 6px}}
+/* news */
+.news ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.news li{display:grid;grid-template-columns:7em 7em minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.news time{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+@media(max-width:600px){.news li{grid-template-columns:auto 1fr}.news li span:last-child{grid-column:1/-1}}
+/* recruit */
+.rec{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.rec .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.rec .lbl{color:#fff;opacity:.85}
+.rec .btn{background:#fff;color:var(--red)}
+.rec ul{margin:0;padding-left:1.2em}
+@media(max-width:760px){.rec .in{grid-template-columns:1fr}}
+/* contact */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+label i{font-style:normal;color:var(--red2);margin-left:4px;font-size:13px}
+input,select,textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-height:48px}
+textarea{min-height:140px;resize:vertical}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+.tel{display:grid;gap:14px;align-content:start}
+.tel div{border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.tel b{display:block;font:900 24px/1.2 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+.tel span{font-size:14px;color:var(--mute)}
+.done{display:none;grid-column:1/-1;padding:16px;border-radius:6px;background:var(--soft);border-left:4px solid var(--red)}
+.ct{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+footer{background:var(--char);color:#c9cdd3;padding:48px max(5vw,16px) 28px}
+footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+footer .logo{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0;position:static;flex-direction:row;background:none;border:0;padding:0}
+footer nav a{border:0;padding:0}
+.copy{max-width:1240px;margin:32px auto 0;font-size:13px;color:#8d939c;border-top:1px solid #33363d;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.drop{animation:fall 2.4s linear infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="logo" href="#top" aria-label="ソラノ防災設備 トップへ">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="#d4231b"/><path d="M18 6c5 6 8 10 8 15a8 8 0 0 1-16 0c0-3 1.5-5.5 3-7 0 3 1.5 5 3.5 5-1.5-5 0-9 1.5-13z" fill="#fff"/></svg>
+      <span>ソラノ防災設備<small>SORANO FIRE SAFETY</small></span>
+    </a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="gnav" aria-label="メニュー">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <nav id="gnav">
+      <a href="#about">私たちについて</a>
+      <a href="#service">事業内容</a>
+      <a href="#works">施工実績</a>
+      <a href="#company">会社情報</a>
+      <a href="#recruit">採用情報</a>
+      <a class="btn" href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="top">
+    <h1>見えない場所で、<br><em>いざ</em>という日を<br>守る。</h1>
+    <div class="side">
+      <p>スプリンクラーから消火栓、火災報知設備まで。設計・施工・点検をひとつのチームで担い、建物と人の安全を支えています。</p>
+      <div class="cta"><a class="btn" href="#contact">ご相談はこちら</a><a class="btn ghost" href="#service">事業内容を見る</a></div>
+    </div>
+  </div>
+  <svg class="scene" id="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="ビルの断面に赤い消火配管が通り、各階のスプリンクラーヘッドが並ぶイラスト"></svg>
+</section>
+
+<section class="stats band" aria-label="数字で見る">
+  <div class="in">
+    <div><b>1,200<span>件</span></b>年間の点検・施工件数</div>
+    <div><b>18<span>年</span></b>創業からの歩み</div>
+    <div><b>64<span>名</span></b>有資格者を含む社員数</div>
+    <div><b>24<span>時間</span></b>緊急対応の受付体制</div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="in two">
+    <div>
+      <span class="lbl">About</span>
+      <h2 class="h2">安心を形にする、<br>消火設備の専門チーム</h2>
+      <p>私たちは、オフィスビルや商業施設、工場、病院などの消火設備を手がける専門会社です。図面の段階から竣工後の点検まで、同じチームが責任を持って関わります。</p>
+      <p>設備は「使われないこと」が一番の幸せです。だからこそ、いざという時に確実に動くよう、見えない配管の一本まで丁寧に仕上げます。</p>
+    </div>
+    <div class="fig"><svg id="crew" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" role="img" aria-label="ヘルメット姿の作業員が天井の配管を点検するイラスト"></svg></div>
+  </div>
+</section>
+
+<section class="band svc" id="service">
+  <div class="in">
+    <span class="lbl">Service</span>
+    <h2 class="h2">提案から点検まで、<br>一貫して対応します</h2>
+    <p class="lead">建物の用途や規模、消防法の基準にあわせて最適な設備をご提案します。新築・改修・更新工事のいずれにも対応しています。</p>
+    <div class="grid3" id="svcGrid"></div>
+    <ol class="flow">
+      <li><h3>お問い合わせ</h3><p>お電話またはフォームから。建物の概要をお聞かせください。</p></li>
+      <li><h3>現地調査・お見積り</h3><p>図面と現地を確認し、工期と費用をわかりやすくご提示します。</p></li>
+      <li><h3>設計・施工</h3><p>関係各所との調整、消防検査の立会いまで担当します。</p></li>
+      <li><h3>点検・保守</h3><p>法定点検と報告書の作成、不具合時の修繕まで継続して支えます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band works" id="works">
+  <div class="in">
+    <span class="lbl">Works</span>
+    <h2 class="h2">大規模施設から店舗まで</h2>
+    <p class="lead">これまでに手がけた施工事例の一部をご紹介します。</p>
+    <div class="grid3" id="workGrid"></div>
+  </div>
+</section>
+
+<section class="band co" id="company">
+  <div class="in">
+    <span class="lbl">Company</span>
+    <div class="msg">
+      <h2 class="h2">人が育つ会社が、<br>安全を育てる。</h2>
+      <div>
+        <p class="lead">消火設備の仕事は、図面にも完成写真にも目立って残るものではありません。それでも、私たちの仕事は誰かの命と暮らしにつながっています。若い社員が早くから現場で学び、互いに技術を教え合える会社であり続けることが、お客様への一番の約束だと考えています。</p>
+        <p class="sig">代表取締役　空野 大地</p>
+      </div>
+    </div>
+    <div class="mvv">
+      <div><h3>Mission</h3><p>命と財産を守る設備を、確かな技術で届ける。</p></div>
+      <div><h3>Vision</h3><p>地域でいちばん頼られる防災のパートナーへ。</p></div>
+      <div><h3>Value</h3><p>誠実・成長・挑戦</p></div>
+    </div>
+    <div class="two" style="align-items:start">
+      <div>
+        <h3 style="font-size:22px;margin-bottom:12px">会社概要</h3>
+        <table style="--line:#33363d"><tbody id="prof"></tbody></table>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:12px">沿革</h3>
+        <table class="hist" style="--line:#33363d"><tbody id="hist"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band news" id="news">
+  <div class="in">
+    <span class="lbl">News</span>
+    <h2 class="h2">お知らせ</h2>
+    <ul id="newsList"></ul>
+  </div>
+</section>
+
+<section class="band rec" id="recruit">
+  <div class="in">
+    <div>
+      <span class="lbl">Recruit</span>
+      <h2 class="h2">一緒に、街の安全をつくりませんか。</h2>
+      <p>未経験からでも、先輩社員がマンツーマンで指導します。資格取得の費用は会社が全額負担します。</p>
+      <a class="btn" href="#contact">採用について問い合わせる</a>
+    </div>
+    <ul>
+      <li>施工管理スタッフ（正社員）</li>
+      <li>設備点検スタッフ（正社員）</li>
+      <li>設計・CADオペレーター（正社員）</li>
+      <li>協力会社さま（配管・重量鳶）も随時募集</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="in">
+    <span class="lbl">Contact</span>
+    <h2 class="h2">お問い合わせ</h2>
+    <div class="ct">
+      <form id="form" novalidate>
+        <div><label for="f-name">お名前<i>必須</i></label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-co">会社名</label><input id="f-co" name="company" autocomplete="organization"></div>
+        <div><label for="f-mail">メールアドレス<i>必須</i></label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="f-kind">ご用件</label><select id="f-kind" name="kind"><option>工事のご相談</option><option>点検・保守のご依頼</option><option>採用について</option><option>協力会社について</option><option>その他</option></select></div>
+        <div class="full"><label for="f-msg">内容<i>必須</i></label><textarea id="f-msg" name="message" required placeholder="建物の種類、所在地、ご希望の時期などをお書きください"></textarea></div>
+        <div class="full"><button class="btn" type="submit">内容を確認して送信</button></div>
+        <p class="done" id="done" role="status"></p>
+      </form>
+      <div class="tel">
+        <div><span>営業部（工事のご相談）</span><b>03-1234-5678</b><span>平日 8:30〜17:30</span></div>
+        <div><span>保守部（点検・緊急対応）</span><b>03-1234-5679</b><span>24時間受付</span></div>
+        <div><span>所在地</span><p style="margin:4px 0 0">〒100-0000　東京都千代田区架空町1-2-3 ソラノビル5F</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <div>
+      <a class="logo" href="#top"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="#d4231b"/><path d="M18 6c5 6 8 10 8 15a8 8 0 0 1-16 0c0-3 1.5-5.5 3-7 0 3 1.5 5 3.5 5-1.5-5 0-9 1.5-13z" fill="#fff"/></svg><span>ソラノ防災設備株式会社</span></a>
+      <p style="margin-top:12px;font-size:14px">消火設備の設計・施工・保守点検</p>
+    </div>
+    <nav aria-label="フッター">
+      <a href="#about">私たちについて</a><a href="#service">事業内容</a><a href="#works">施工実績</a><a href="#company">会社情報</a><a href="#news">お知らせ</a><a href="#recruit">採用情報</a><a href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+  <div class="copy"><span>© 2026 Sorano Fire Safety Co., Ltd.</span><span>このページは架空の会社による見本です。社名・人名・数字・実績・連絡先はすべてサンプルです。</span></div>
+</footer>
+
+<script>
+{
+const R='#d4231b';
+const svcs=[
+ ['屋内消火栓設備','初期消火のための消火栓を、建物の規模に合わせて配置・施工します。','M18 8h20v40H18z|M24 20a4 4 0 1 0 8 0a4 4 0 1 0-8 0|M22 32h12M22 38h12'],
+ ['スプリンクラー設備','火災を感知して自動で放水。商業施設や高層ビルの安全の要です。','M28 8v16|M20 24h16|M24 30l-4 8M28 30v10M32 30l4 8'],
+ ['泡消火設備','駐車場や工場など、油火災のおそれがある場所に適した設備です。','M14 36a8 8 0 0 1 8-8a10 10 0 0 1 18 2a7 7 0 0 1 0 14H20a6 6 0 0 1-6-8z'],
+ ['連結送水管','高層建物で消防隊が使用する送水口と配管を整備します。','M12 44h32|M20 44V12h16v32|M24 18h8M24 26h8M24 34h8'],
+ ['ガス系消火設備','サーバー室や電気室など、水を使えない部屋を守る設備です。','M20 14h16v32H20z|M24 10h8v4h-8z|M28 22v12'],
+ ['自動火災報知設備','煙や熱をいち早く感知し、建物全体に知らせる仕組みを構築します。','M28 12a12 12 0 0 1 12 12v8H16v-8a12 12 0 0 1 12-12z|M14 36h28|M24 42h8']
+];
+const ico=d=>`<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="10" fill="${R}" opacity=".1"/>${d.split('|').map(p=>`<path d="${p}" fill="none" stroke="${R}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`;
+document.getElementById('svcGrid').innerHTML=svcs.map(s=>`<div class="card">${ico(s[2])}<h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const works=[
+ ['大型商業施設','神奈川県・新築','スプリンクラー',['#d4231b','#8c1610'],5],
+ ['本社オフィスビル','東京都・改修','屋内消火栓',['#1c1e23','#3a3e46'],9],
+ ['総合病院','埼玉県・更新','自動火災報知',['#2f6f8f','#1d4a61'],4],
+ ['物流倉庫','千葉県・新築','泡消火',['#e0a21a','#a8740b'],2],
+ ['データセンター','東京都・新築','ガス系消火',['#4a5160','#2b2f38'],3],
+ ['複合アリーナ','千葉県・新築','連結送水管',['#b8322a','#6e1a15'],6]
+];
+const thumb=(c,f,i)=>{let s=i*977+13;const rnd=()=>(s=s*16807%2147483647)/2147483647;let bld='';const w=120+rnd()*60,h=40+f*18,x=200-w/2;bld+=`<rect x="${x}" y="${240-h}" width="${w}" height="${h}" fill="#fff" opacity=".95"/><rect x="${x+w}" y="${246-h}" width="18" height="${h-6}" fill="#000" opacity=".18"/>`;for(let r=0;r<f;r++)for(let k=0;k<5;k++)bld+=`<rect x="${x+10+k*(w-20)/5}" y="${248-h+r*18}" width="${(w-20)/5-6}" height="9" fill="${c[1]}" opacity="${.35+rnd()*.5}"/>`;return `<svg viewBox="0 0 400 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${c[0]}"/><circle cx="330" cy="70" r="90" fill="#fff" opacity=".07"/><rect x="0" y="240" width="400" height="60" fill="${c[1]}"/>${bld}<path d="M${x-8} ${244-h}H${x+w+8}" stroke="${R}" stroke-width="5"/></svg>`};
+document.getElementById('workGrid').innerHTML=works.map((w,i)=>`<figure><div class="thumb">${thumb(w[3],w[4],i)}</div><figcaption><b>${w[0]}</b><span class="tag">${w[2]}</span><span>${w[1]}</span></figcaption></figure>`).join('');
+
+const prof=[['会社名','ソラノ防災設備株式会社'],['所在地','東京都千代田区架空町1-2-3 ソラノビル5F'],['設立','2008年4月（創業2006年）'],['資本金','3,000万円'],['代表者','代表取締役　空野 大地'],['事業内容','消火設備の設計・施工・保守点検'],['許可・認証','建設業許可（消防施設工事業）、ISO 9001']];
+document.getElementById('prof').innerHTML=prof.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+const hist=[['2006年','個人事業として創業'],['2008年','ソラノ防災設備株式会社を設立'],['2013年','保守点検部門を新設'],['2017年','ISO 9001 認証を取得'],['2021年','大阪営業所を開設'],['2025年','本社を現在地へ移転']];
+document.getElementById('hist').innerHTML=hist.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+const news=[['2026.11.20','お知らせ','年末年始の営業日についてのご案内'],['2026.10.02','採用','2027年度 新卒採用のエントリー受付を開始しました'],['2026.07.15','実績','複合アリーナの消火設備工事が竣工しました'],['2026.04.01','お知らせ','保守部の24時間受付体制を拡充しました']];
+document.getElementById('newsList').innerHTML=news.map(n=>`<li><time>${n[0]}</time><span class="tag">${n[1]}</span><span>${n[2]}</span></li>`).join('');
+
+/* hero scene: building cross-section with a red sprinkler main */
+const sc=document.getElementById('scene');
+let g='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde9e4"/><stop offset="1" stop-color="#f6f3f1"/></linearGradient></defs>';
+g+='<rect width="1200" height="440" fill="url(#sky)"/>';
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+for(let i=0;i<14;i++){const w=60+rnd()*70,h=80+rnd()*150,x=i*92-20;g+=`<rect x="${x}" y="${420-h}" width="${w}" height="${h}" fill="#e4d9d5"/>`}
+for(let i=0;i<10;i++){const w=70+rnd()*60,h=60+rnd()*110,x=i*130-40;g+=`<rect x="${x}" y="${420-h}" width="${w}" height="${h}" fill="#d6c8c3"/>`}
+const BX=330,BW=540,FL=5,FH=64,TOP=420-FL*FH;
+g+=`<rect x="${BX+BW}" y="${TOP+10}" width="30" height="${FL*FH-10}" fill="#9b8f8b"/>`;
+g+=`<rect x="${BX}" y="${TOP}" width="${BW}" height="${FL*FH}" fill="#ffffff"/>`;
+for(let f=0;f<FL;f++){const y=TOP+f*FH;g+=`<rect x="${BX}" y="${y}" width="${BW}" height="8" fill="#1c1e23"/>`;
+ for(let k=0;k<6;k++){const hx=BX+60+k*80;g+=`<path d="M${hx} ${y+14}v8" stroke="${R}" stroke-width="3"/><path d="M${hx-7} ${y+24}h14" stroke="#1c1e23" stroke-width="3"/>`;
+  if(f===1&&k>1&&k<5)for(let d=0;d<3;d++)g+=`<circle class="drop" style="animation-delay:${(d*.8+k*.3).toFixed(1)}s" cx="${hx-6+d*6}" cy="${y+30}" r="2.6" fill="#3b8fd0"/>`}
+ g+=`<path d="M${BX+30} ${y+14}H${BX+BW-30}" stroke="${R}" stroke-width="5"/>`;
+ g+=`<rect x="${BX+BW-90}" y="${y+28}" width="26" height="30" fill="${R}"/><circle cx="${BX+BW-77}" cy="${y+40}" r="6" fill="#fff"/>`;
+ g+=`<rect x="${BX+60}" y="${y+36}" width="70" height="22" fill="#f1ebe8"/><rect x="${BX+180}" y="${y+30}" width="40" height="28" fill="#e9e1dd"/>`}
+g+=`<path d="M${BX+30} 420V${TOP+14}" stroke="${R}" stroke-width="8"/>`;
+g+=`<rect x="${BX}" y="${TOP-14}" width="${BW}" height="14" fill="#1c1e23"/>`;
+g+=`<rect x="${BX-20}" y="380" width="44" height="40" fill="${R}"/><rect x="${BX-14}" y="388" width="32" height="10" fill="#fff"/>`;
+g+=`<rect x="0" y="418" width="1200" height="22" fill="#1c1e23"/>`;
+sc.innerHTML=g;
+
+/* about illustration */
+const cr=document.getElementById('crew');
+let c='<rect width="500" height="400" fill="#1c1e23"/><rect y="0" width="500" height="70" fill="#2a2d33"/>';
+c+=`<path d="M0 70H500" stroke="${R}" stroke-width="12"/><path d="M120 70v30M300 70v30" stroke="${R}" stroke-width="6"/><path d="M108 102h24M288 102h24" stroke="#eef0f3" stroke-width="5"/>`;
+c+='<rect x="170" y="300" width="120" height="100" fill="#3a3e46"/><path d="M180 300l30-110M280 300l-30-110" stroke="#8a8f98" stroke-width="8"/><path d="M196 250h68M186 280h88" stroke="#8a8f98" stroke-width="6"/>';
+c+=`<rect x="205" y="150" width="56" height="80" rx="14" fill="#f3f1ee"/><rect x="205" y="186" width="56" height="10" fill="${R}"/>`;
+c+='<circle cx="233" cy="128" r="22" fill="#e8b996"/>';
+c+='<path d="M207 124a26 26 0 0 1 52 0z" fill="#ffc629"/><rect x="203" y="120" width="60" height="7" rx="3" fill="#e0a21a"/>';
+c+='<path d="M255 165l40-60" stroke="#f3f1ee" stroke-width="14" stroke-linecap="round"/><circle cx="298" cy="100" r="9" fill="#e8b996"/>';
+c+='<rect x="340" y="250" width="110" height="150" fill="#2a2d33"/><rect x="356" y="270" width="78" height="60" fill="'+R+'"/><circle cx="395" cy="300" r="16" fill="#fff"/><circle cx="395" cy="300" r="7" fill="'+R+'"/>';
+cr.innerHTML=c;
+
+/* mobile menu */
+const mb=document.getElementById('menuBtn'),nv=document.getElementById('gnav');
+mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',e=>{if(e.target.closest('a')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+
+/* contact form (sample: nothing is sent) */
+const fm=document.getElementById('form'),dn=document.getElementById('done');
+fm.addEventListener('submit',e=>{e.preventDefault();
+ const miss=[...fm.querySelectorAll('[required]')].filter(i=>!i.value.trim()||(i.type==='email'&&!i.checkValidity()));
+ fm.querySelectorAll('[required]').forEach(i=>i.style.borderColor='');
+ dn.style.display='block';
+ if(miss.length){miss.forEach(i=>i.style.borderColor=R);dn.textContent='必須項目を入力してください（赤枠の項目）。';miss[0].focus();return}
+ dn.textContent='入力内容を確認しました。これは見本ページのため、実際には送信されません。';
+});
+}
+</script>
+</body>
+</html>
