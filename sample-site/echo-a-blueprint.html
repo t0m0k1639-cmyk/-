@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エコー防災 設計図案</title>
+<meta name="claude:search" content="エコー防災株式会社のホームページ試作（設計図案）。青い設計図の上に建物の断面が線で描かれ、赤い配管に水が流れ、スプリンクラーや消火栓に注記が付きます。事業内容を部品表、沿革を寸法線で見せる、図面をモチーフにしたコーポレートサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident engineering firm, precise and calm
+   IDEA a fire-protection construction drawing: blueprint sheet, title block, parts list, dimension lines
+   PICTURE building section that draws itself, then red water runs through the sprinkler main to every head
+   COLOUR blueprint blue #0d3b78 fields, white line, fire red #ff4433 for water/pipes, note yellow #ffd84a
+   TYPE BIZ UDPGothic bold (drawing lettering) + Noto Sans JP
+   LAYOUT hero: headline top-left over the sheet, drawing fills the rest, title block bottom-right; phone stacks */
+:root{color-scheme:light dark;--bp:#0d3b78;--bp2:#0a2f61;--wl:rgba(255,255,255,.9);--red:#ff4433;--yel:#ffd84a;--bg:light-dark(#f5f7fa,#0b1526);--ink:light-dark(#10213d,#e8eef8);--mute:light-dark(#4f5f78,#9fb0c8);--line:light-dark(#cdd6e3,#22324d);--card:light-dark(#fff,#101d33)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"BIZ UDPGothic","Noto Sans JP",sans-serif;font-weight:700;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.grid-bg{background-color:var(--bp);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;color:#fff}
+.tagl{display:inline-flex;align-items:center;gap:10px;font:700 14px/1 "BIZ UDPGothic",sans-serif;color:var(--red);margin-bottom:14px}
+.tagl::before{content:"";width:14px;height:14px;border:2px solid currentColor;border-radius:50%}
+.grid-bg .tagl{color:var(--yel)}
+.h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:20px}
+.lead{color:var(--mute);max-width:46em}
+.grid-bg .lead{color:rgba(255,255,255,.8)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;font-family:inherit;cursor:pointer;border-radius:2px}
+.btn.line{background:transparent;border:1.5px solid currentColor}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+header{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background .4s}
+header.solid{background:var(--bp2)}
+.hd{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px/1.2 "BIZ UDPGothic",sans-serif}
+.logo small{display:block;font:400 11px/1 "Noto Sans JP";opacity:.75;margin-top:3px}
+nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-size:15px}
+.menu{display:none;margin-left:auto;width:48px;height:48px;border:0;background:none;color:inherit}
+@media(max-width:860px){.menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bp2);padding:8px max(5vw,16px) 20px}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}nav .btn{margin-top:12px}}
+/* hero */
+.hero{position:relative;min-height:100svh;padding:96px max(5vw,16px) 28px;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.hero .top{max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;position:relative;z-index:2}
+.hero h1{font-size:clamp(32px,5vw,64px);line-height:1.2;letter-spacing:.02em}
+.hero h1 b{color:var(--red)}
+.hero h1 .l{display:inline-block;margin-right:.3em}
+.hero .sub{color:rgba(255,255,255,.85);margin:0 0 18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.draw{position:relative;margin-top:12px;min-height:360px}
+.draw svg{position:absolute;inset:0;width:100%;height:100%}
+.tblock{position:absolute;right:max(5vw,16px);bottom:28px;z-index:3;border:1.5px solid var(--wl);font-size:12px;line-height:1.4;background:var(--bp);display:grid;grid-template-columns:auto auto}
+.tblock div{padding:6px 10px;border:.5px solid rgba(255,255,255,.5)}
+.tblock div:nth-child(odd){opacity:.7}
+@media(max-width:760px){.hero .top{grid-template-columns:1fr}.tblock{display:none}.draw{min-height:300px}}
+/* svg drawing animation */
+.ln{fill:none;stroke:var(--wl);stroke-width:1.6;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:dr 2.2s cubic-bezier(.6,0,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes dr{to{stroke-dashoffset:0}}
+.pipe{fill:none;stroke:var(--red);stroke-width:4;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:dr 1.6s ease-in forwards;animation-delay:var(--d,2.4s)}
+.flow{fill:none;stroke:#ffd0c8;stroke-width:2;stroke-dasharray:6 18;opacity:0;animation:fl 1s linear infinite,fi .6s forwards;animation-delay:0s,4.2s}
+@keyframes fl{to{stroke-dashoffset:-24}}
+@keyframes fi{to{opacity:.9}}
+.head{opacity:0;animation:fi .4s forwards,blink 2.4s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + .5s)}
+@keyframes blink{50%{opacity:.35}}
+.note{opacity:0;animation:fi .6s forwards;animation-delay:var(--d)}
+.note text{fill:var(--yel);font:700 14px "BIZ UDPGothic",sans-serif}
+.note path{stroke:var(--yel);fill:none;stroke-width:1.2}
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.stats div{padding:20px 18px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font:700 clamp(30px,3.6vw,44px)/1.1 "BIZ UDPGothic",sans-serif;color:var(--red);white-space:nowrap}
+.stats b small{font-size:.45em;margin-left:3px;color:var(--ink)}
+.parts{width:100%;border-collapse:collapse;margin-top:32px;background:var(--card)}
+.parts th,.parts td{border:1px solid var(--line);padding:16px 14px;text-align:left;vertical-align:middle}
+.parts thead th{background:var(--bp);color:#fff;font-size:14px;font-weight:700}
+.parts td:first-child{width:76px;text-align:center}
+.parts td:first-child svg{width:48px;height:48px}
+.parts td:nth-child(2){font-weight:700;white-space:nowrap}
+.parts tbody tr{transition:background .3s}
+.parts tbody tr:hover{background:color-mix(in srgb,var(--red) 7%,transparent)}
+@media(max-width:640px){.parts thead{display:none}.parts tr{display:grid;grid-template-columns:64px minmax(0,1fr);border-bottom:1px solid var(--line)}.parts td{border:0;padding:10px}.parts td:first-child{grid-row:span 2;width:auto}.parts td:nth-child(2){white-space:normal}.parts td:nth-child(3){padding-top:0}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;padding:0;list-style:none;counter-reset:s}
+.steps li{padding:0 18px 0 0;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--red);border-radius:50%;color:var(--red);font:700 17px "BIZ UDPGothic";background:var(--bg);position:relative;z-index:1;margin-bottom:12px}
+.steps li::after{content:"";position:absolute;top:20px;left:40px;right:0;border-top:2px dashed var(--red);opacity:.5}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:18px;margin-bottom:4px}
+.steps p{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:18px}.steps li::after{display:none}}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+@media(max-width:760px){.fields{grid-template-columns:1fr}}
+.fields figure{margin:0;border:1.5px solid rgba(255,255,255,.6);padding:18px}
+.fields svg{width:100%;height:auto;display:block}
+.fields figcaption{margin-top:10px}
+.fields b{display:block;font:700 19px "BIZ UDPGothic"}
+.fields span{font-size:14px;opacity:.8}
+/* history as a dimension line */
+.dim{position:relative;margin:48px 0 8px;padding-top:52px}
+.dim .bar{position:absolute;top:24px;left:0;right:0;border-top:1.5px solid var(--ink)}
+.dim .bar::before,.dim .bar::after{content:"";position:absolute;top:-8px;width:0;height:16px;border-left:1.5px solid var(--ink)}
+.dim .bar::after{right:0}
+.dim .len{position:absolute;top:0;right:24px;background:var(--bg);padding:0 10px;font:700 15px "BIZ UDPGothic";color:var(--red);white-space:nowrap}
+.ev{position:relative;height:150px}
+.brk{position:absolute;top:4px;left:24%;width:24px;height:40px;background:var(--bg);color:var(--ink)}
+@media(max-width:640px){.brk{display:none}}
+.ev div{position:absolute;top:0;transform:translateX(-50%);width:min(170px,28vw);text-align:center;font-size:14px;padding-top:18px}
+.ev div::before{content:"";position:absolute;top:-36px;left:50%;height:46px;border-left:1.5px dashed var(--red)}
+.ev b{display:block;font:700 16px "BIZ UDPGothic";color:var(--red)}
+.ev div:nth-child(even){top:70px}
+.ev div:nth-child(even)::before{top:-106px;height:116px}
+@media(max-width:640px){.dim{padding-top:0;margin-top:28px}.dim .bar,.dim .len{display:none}.ev{height:auto;border-left:1.5px solid var(--ink);padding-left:18px;display:grid;gap:16px}.ev div,.ev div:nth-child(even){position:static;transform:none;width:auto;text-align:left;padding:0}.ev div::before{display:none}}
+table.prof{width:100%;border-collapse:collapse;font-size:15px}
+.prof th,.prof td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+.prof th{width:8em;white-space:nowrap}
+.news ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.news li{display:grid;grid-template-columns:7em 6em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.news time{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.news em{font-style:normal;font-size:13px;font-weight:700;color:var(--red)}
+@media(max-width:600px){.news li{grid-template-columns:auto 1fr}.news li span{grid-column:1/-1}}
+.rec .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.rec ul{margin:0;padding:0;list-style:none;border:1.5px solid rgba(255,255,255,.6)}
+.rec li{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.25)}
+.rec li:last-child{border:0}
+@media(max-width:760px){.rec .in{grid-template-columns:1fr}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+label i{font-style:normal;color:var(--red);font-size:13px;margin-left:4px}
+input,select,textarea{width:100%;font:16px/1.5 "Noto Sans JP",sans-serif;padding:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;border-radius:2px}
+textarea{min-height:130px}
+.done{display:none;grid-column:1/-1;padding:14px;border-left:4px solid var(--red);background:var(--card)}
+.ct{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
+.tel div{border:1.5px solid var(--ink);padding:14px 16px;margin-bottom:12px}
+.tel b{display:block;font:700 24px "BIZ UDPGothic";white-space:nowrap}
+.tel span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.ct{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+footer{padding:40px max(5vw,16px) 24px;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer small{display:block;max-width:1240px;margin:24px auto 0;opacity:.7}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="hd">
+    <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 26V12h18v14M8 12l9-6 9 6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17" cy="19" r="3.5" fill="#ff4433"/></svg><span>エコー防災株式会社<small>防火・消防用設備のトータルサポート</small></span></a>
+    <button class="menu" id="mb" aria-label="メニュー" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    <nav id="nv"><a href="#about">私たちについて</a><a href="#service">事業内容</a><a href="#field">対応施設</a><a href="#company">会社情報</a><a href="#recruit">採用情報</a><a class="btn" href="#contact">お問い合わせ</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero grid-bg">
+  <div class="top">
+    <h1><span class="l"><b>命</b>を守る、</span><span class="l"><b>生活</b>を守る、</span><span class="l"><b>財産</b>を守る。</span></h1>
+    <div><p class="sub">私たちは本当の安心を考えています。1977年の創立以来、防火・消防用設備の設計・施工から点検・補修工事まで、トータルにサポートしています。</p>
+    <div class="cta"><a class="btn" href="#contact">ご相談はこちら</a><a class="btn line" href="#service">事業内容</a></div></div>
+  </div>
+  <div class="draw"><svg id="dwg" role="img" aria-label="建物の断面図。赤い配管に水が流れ、スプリンクラー、屋内消火栓、感知器、送水口に注記が付いている"></svg></div>
+  <div class="tblock" aria-hidden="true"><div>図面名</div><div>防火・消防用設備 総合図</div><div>会社名</div><div>エコー防災株式会社</div><div>創立</div><div>1977年7月</div><div>縮尺</div><div>NTS</div></div>
+</section>
+
+<section class="band" id="about">
+  <div class="in two">
+    <div class="rv">
+      <span class="tagl">About</span>
+      <h2 class="h2">図面から検査まで、<br>ひとつの会社で。</h2>
+      <p>エコー防災は、火災から人命、生活、財産を守るために、防火・消防用設備の設計・施工から販売、点検・整備まで一貫して取り組んでいます。</p>
+      <p>建物の防災計画では、図面の作成から消防署への届出、完成検査までを担当。消防設備士をはじめとする有資格者が、設備が確実に働く状態を守ります。</p>
+    </div>
+    <div class="stats rv">
+      <div><b data-n="1977" data-p>1977<small>年</small></b>創立</div>
+      <div><b data-n="49">49<small>年</small></b>創立からの歩み</div>
+      <div><b data-n="3000">3,000<small>万円</small></b>資本金</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="service" style="padding-top:0">
+  <div class="in">
+    <span class="tagl rv">Service</span>
+    <h2 class="h2 rv">取扱設備</h2>
+    <p class="lead rv">スプリンクラー設備や不活性ガス消火設備など、幅広い防災設備の設計・施工から補修工事までを承ります。</p>
+    <table class="parts rv"><thead><tr><th>記号</th><th>設備名</th><th>内容</th></tr></thead><tbody id="parts"></tbody></table>
+    <ol class="steps">
+      <li class="rv"><h3>ご相談</h3><p>建物の概要やお困りごとをお聞かせください。</p></li>
+      <li class="rv"><h3>設計・届出</h3><p>図面を作成し、消防署への届出を行います。</p></li>
+      <li class="rv"><h3>施工・検査</h3><p>施工から完成検査まで責任を持って対応します。</p></li>
+      <li class="rv"><h3>点検・補修</h3><p>法定点検と補修・改修工事で設備を守り続けます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band grid-bg" id="field">
+  <div class="in">
+    <span class="tagl rv">Field</span>
+    <h2 class="h2 rv">さまざまな施設を守っています</h2>
+    <p class="lead rv">ショッピングモールやオフィスビルをはじめ、プラントや工場の消火設備まで。施設の用途に合わせて点検・工事を行います。</p>
+    <div class="fields" id="fields"></div>
+  </div>
+</section>
+
+<section class="band" id="company">
+  <div class="in">
+    <span class="tagl rv">Company</span>
+    <h2 class="h2 rv">1977年から、ずっと防災ひとすじ。</h2>
+    <div class="dim rv"><div class="bar"></div><svg class="brk" viewBox="0 0 24 40" aria-hidden="true"><path d="M2 32L12 8M12 32L22 8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="len" id="len"></span><div class="ev" id="ev"></div></div>
+    <div class="two" style="align-items:start;margin-top:40px">
+      <table class="prof rv"><tbody id="prof"></tbody></table>
+      <div class="news rv" id="news"><h3 style="font-size:22px;margin-bottom:12px">お知らせ</h3><ul id="nl"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band grid-bg rec" id="recruit">
+  <div class="in">
+    <div class="rv">
+      <span class="tagl">Recruit</span>
+      <h2 class="h2">消防設備の基礎から、<br>一緒に学びませんか。</h2>
+      <p>未経験の方も、消防設備の基礎から教えます。資格取得支援制度があり、少人数だからこそ任せてもらえる仕事がたくさんあります。</p>
+      <a class="btn" href="#contact">採用について問い合わせる</a>
+    </div>
+    <ul class="rv"><li>メンテナンススタッフ（未経験歓迎）</li><li>新卒採用（マイナビ2027にて募集中）</li><li>資格取得支援制度あり</li><li>転勤なし・直行直帰OK</li></ul>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="in">
+    <span class="tagl">Contact</span>
+    <h2 class="h2">お問い合わせ</h2>
+    <div class="ct">
+      <form id="form" novalidate>
+        <div><label for="f-name">お名前<i>必須</i></label><input id="f-name" autocomplete="name" required></div>
+        <div><label for="f-co">会社名</label><input id="f-co" autocomplete="organization"></div>
+        <div><label for="f-mail">メールアドレス<i>必須</i></label><input id="f-mail" type="email" autocomplete="email" required></div>
+        <div><label for="f-kind">ご用件</label><select id="f-kind"><option>設備工事のご相談</option><option>点検・整備のご依頼</option><option>消火器の購入・リサイクル</option><option>採用について</option><option>その他</option></select></div>
+        <div class="full"><label for="f-msg">内容<i>必須</i></label><textarea id="f-msg" required></textarea></div>
+        <div class="full"><button class="btn" type="submit">内容を確認して送信</button></div>
+        <p class="done" id="done" role="status"></p>
+      </form>
+      <div class="tel">
+        <div><span>お電話（代表）</span><b>03-3249-1391</b><span>平日 9:00〜17:00</span></div>
+        <div><span>FAX</span><b>03-3249-1393</b></div>
+        <div><span>所在地</span><p style="margin:4px 0 0">〒103-0002 東京都中央区日本橋馬喰町2-7-13 ミリナービル4F</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="grid-bg">
+  <div class="in"><strong>エコー防災株式会社</strong><span>〒103-0002 東京都中央区日本橋馬喰町2-7-13 ミリナービル4F　TEL 03-3249-1391（代）</span></div>
+  <small>公開情報をもとに作成したリニューアル試作です（公式サイトではありません）。</small>
+</footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const R='#ff4433';
+/* hero drawing */
+const sv=document.getElementById('dwg');
+const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
+ const bw=Math.min(W*.62,760),bx=W<600?W*.08:W*.08,fl=W<600?4:5,top=24,fh=(H-top-36)/fl,by=top;
+ let g='',k=0;const L=(d,len,delay,cls='ln')=>`<path class="${cls}" d="${d}" style="--L:${len};--d:${delay}s"/>`;
+ g+=L(`M${bx} ${H-30}H${Math.min(W-10,bx+bw+180)}`,W,0);
+ g+=L(`M${bx} ${H-30}V${by}H${bx+bw}V${H-30}`,2*H+bw,.1);
+ g+=L(`M${bx-12} ${by}l${bw/2+12} -18l${bw/2+12} 18`,bw+40,.3);
+ for(let f=1;f<fl;f++)g+=L(`M${bx} ${by+f*fh}H${bx+bw}`,bw,.4+f*.12);
+ for(let f=0;f<fl;f++){const y=by+f*fh;for(let i=0;i<3;i++){const wx=bx+bw*.55+i*bw*.13;g+=L(`M${wx} ${y+fh*.58}h${bw*.08}v${fh*.32}h${-bw*.08}z`,bw*.16+fh*.64,.8+f*.1+i*.05)}}
+ // red riser + branches
+ const rx=bx+28;g+=L(`M${rx} ${H-30}V${by+14}`,H,2.4,'pipe');g+=`<path class="flow" d="M${rx} ${H-30}V${by+14}"/>`;
+ const heads=[];for(let f=0;f<fl;f++){const y=by+f*fh+14;g+=L(`M${rx} ${y}H${bx+bw-24}`,bw,2.9+f*.12,'pipe');g+=`<path class="flow" d="M${rx} ${y}H${bx+bw-24}"/>`;
+  const n=Math.max(3,Math.floor(bw/120));for(let i=1;i<=n;i++){const hx=rx+i*(bw-52)/n;heads.push([hx,y]);g+=`<g class="head" style="--d:${(3.6+f*.1+i*.04).toFixed(2)}s"><path d="M${hx} ${y}v8" stroke="${R}" stroke-width="3"/><path d="M${hx-7} ${y+10}h14" stroke="#fff" stroke-width="2"/><path d="M${hx-4} ${y+14}l-6 12M${hx} ${y+14}v14M${hx+4} ${y+14}l6 12" stroke="#bfe0ff" stroke-width="1.5" opacity=".8"/></g>`}}
+ // hydrant box, detector, siamese connection
+ const hb=[bx+bw*.2,by+fh*Math.min(2,fl-1)+fh*.4];g+=`<g class="note" style="--d:3.4s"><rect x="${hb[0]}" y="${hb[1]}" width="${Math.max(22,bw*.05)}" height="${fh*.45}" fill="${R}"/><circle cx="${hb[0]+Math.max(22,bw*.05)/2}" cy="${hb[1]-8}" r="5" fill="${R}"/></g>`;
+ const dt=[bx+bw*.4,by+fh+4];g+=`<g class="note" style="--d:3.5s"><path d="M${dt[0]-9} ${dt[1]}a9 9 0 0 0 18 0z" fill="#fff" stroke="none"/></g>`;
+ const sc=[bx-6,H-58];g+=`<g class="note" style="--d:3.3s"><rect x="${sc[0]-18}" y="${sc[1]}" width="24" height="16" fill="${R}"/><path d="M${sc[0]+6} ${sc[1]+8}H${rx}" stroke="${R}" stroke-width="4"/></g>`;
+ // annotations (only when there is room)
+ if(W>=600){const ax=bx+bw+40;const notes=[['スプリンクラーヘッド',heads[Math.max(3,Math.floor(bw/120))-1]],['自動火災報知設備（感知器）',dt],['屋内消火栓',[hb[0]+10,hb[1]+10]]];g+=`<g class="note" style="--d:4.4s"><text x="${sc[0]-18}" y="${sc[1]-10}">送水口</text></g>`;
+  let last=-99;notes.forEach((n,i)=>{const ty=Math.max(n[1][1],last+34);last=ty;const [px,py]=n[1];g+=`<g class="note" style="--d:${(4.4+i*.25).toFixed(2)}s"><circle cx="${px}" cy="${py}" r="4" fill="none" stroke="#ffd84a"/><path d="M${px} ${py}L${ax-10} ${ty}H${ax}"/><text x="${ax+6}" y="${ty+5}">${n[0]}</text></g>`})}
+ sv.innerHTML=g};
+const dro=new ResizeObserver(()=>draw());dro.observe(sv);
+
+/* services as a parts list */
+const P=[['SP','スプリンクラー設備','火災を感知して自動で放水する設備を、建物に合わせて施工します。','M24 6v14M16 20h16M20 26l-4 8M24 26v10M28 26l4 8'],
+ ['H','屋内消火栓設備','初期消火のための消火栓設備の設計・施工、点検・整備を行います。','M14 8h20v32H14zM24 16a4 4 0 1 0 .1 0M18 30h12'],
+ ['F','泡消火設備','駐車場や工場など、油火災のおそれがある場所に適した設備です。','M10 32a7 7 0 0 1 7-7a9 9 0 0 1 16 2a6 6 0 0 1 0 12H16a6 6 0 0 1-6-7z'],
+ ['G','不活性ガス消火設備','電気室やサーバー室など、水を使えない場所を守る設備です。','M17 12h14v28H17zM20 8h8v4h-8zM24 20v10'],
+ ['AL','自動火災報知設備','煙や熱をいち早く感知し、建物全体に火災を知らせます。','M24 10a10 10 0 0 1 10 10v8H14v-8a10 10 0 0 1 10-10zM12 32h24M20 38h8'],
+ ['EX','消火器の販売・リサイクル','各種消火器の販売と、期限が切れた消火器のリサイクルを承ります。','M19 16h10v24H19zM22 10h4v6h-4zM26 12h7v5']];
+document.getElementById('parts').innerHTML=P.map(p=>`<tr><td><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" fill="none" stroke="${R}" stroke-width="1.5"/><path d="${p[3]}" fill="none" stroke="${R}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="44" y="45" text-anchor="end" font-size="9" fill="${R}" font-weight="700">${p[0]}</text></svg></td><td>${p[1]}</td><td>${p[2]}</td></tr>`).join('');
+
+/* fields as small elevations */
+const F=[['ショッピングモール','多くの人が集まる商業施設',(w)=>`<rect x="20" y="70" width="${w-40}" height="70" class="b"/><path d="M20 70l${(w-40)/2} -30l${(w-40)/2} 30" class="b"/>${[...Array(6)].map((_,i)=>`<rect x="${34+i*((w-68)/6)}" y="96" width="${(w-68)/6-10}" height="28" class="b"/>`).join('')}`],
+ ['オフィスビル','テナントが入るビル全般',(w)=>`<rect x="${w/2-50}" y="10" width="100" height="130" class="b"/>${[...Array(7)].map((_,r)=>[...Array(4)].map((_,c)=>`<rect x="${w/2-40+c*22}" y="${20+r*16}" width="14" height="9" class="b"/>`).join('')).join('')}`],
+ ['プラント・工場','大規模な消火設備',(w)=>`<path d="M20 140V80l40 -20v20l40 -20v20l40 -20v80z" class="b"/><rect x="${w-90}" y="30" width="18" height="110" class="b"/><circle cx="${w-50}" cy="110" r="28" class="b"/>`]];
+document.getElementById('fields').innerHTML=F.map(f=>`<figure class="rv"><svg viewBox="0 0 300 150" aria-hidden="true"><style>.b{fill:none;stroke:#fff;stroke-width:1.5}</style>${f[2](300)}<path d="M0 140H300" stroke="#fff" stroke-width="2"/><path d="M10 146H290" stroke="${R}" stroke-width="3"/></svg><figcaption><b>${f[0]}</b><span>${f[1]}</span></figcaption></figure>`).join('');
+
+/* history on a dimension line, positioned by year */
+const H0=1977,H1=2026;const EV=[[1977,'7月','創立'],[2017,'9月','ホームページをリニューアル'],[2018,'10月','株式会社マイスターエンジニアリングと業務資本提携'],[2022,'3月','マイナビで新卒採用の募集を開始']];
+document.getElementById('len').textContent=`${H0} — ${H1}　${H1-H0}年`;
+document.getElementById('ev').innerHTML=EV.map(e=>{const x=[4,46,68,90][EV.indexOf(e)];return `<div style="left:${x.toFixed(1)}%"><b>${e[0]}年${e[1]}</b>${e[2]}</div>`}).join('');
+
+const PR=[['会社名','エコー防災株式会社'],['所在地','〒103-0002 東京都中央区日本橋馬喰町2-7-13 ミリナービル4F'],['電話','03-3249-1391（代）'],['FAX','03-3249-1393'],['創立','1977年7月'],['資本金','3,000万円'],['代表者','（要確認）'],['事業内容','消防用設備の設計・施工・保守・管理、各種消火設備の機器販売'],['建設業許可','東京都知事許可（般）第090394号 消防施設工事業'],['関連会社','株式会社マイスターエンジニアリング（業務資本提携）']];
+document.getElementById('prof').innerHTML=PR.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+const NW=[['2026.03.01','採用','マイナビ2027にて新卒採用の募集を開始しました。'],['2025.03.03','採用','マイナビ2026にて新卒採用の募集を開始しました。'],['2023.03.01','お知らせ','適格請求書発行事業者登録番号のご通知について'],['2019.01.16','お知らせ','「法定公告」ページを追加しました。'],['2018.10.23','お知らせ','株式会社マイスターエンジニアリングの業務資本提携。']];
+document.getElementById('nl').innerHTML=NW.map(n=>`<li><time>${n[0]}</time><em>${n[1]}</em><span>${n[2]}</span></li>`).join('');
+
+/* header, reveal, counters, menu, form */
+const hdr=document.getElementById('hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
+document.querySelectorAll('.rv').forEach(e=>{const sib=[...e.parentNode.children].filter(x=>x.classList.contains('rv'));e.style.setProperty('--rd',Math.min(sib.indexOf(e),5)*.1+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');io.unobserve(e.target);
+ e.target.querySelectorAll('[data-n]').forEach(b=>{const t=b.firstChild,to=+b.dataset.n,fr=b.hasAttribute('data-p')?to-60:0,t1=performance.now();const st=n=>{const p=Math.min((n-t1)/1400,1),v=Math.round(fr+(to-fr)*(1-(1-p)**3));t.textContent=b.hasAttribute('data-p')?v:v.toLocaleString('ja-JP');if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const mb=document.getElementById('mb'),nv=document.getElementById('nv');
+mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',e=>{if(e.target.closest('a'))nv.classList.remove('open')});
+const fm=document.getElementById('form'),dn=document.getElementById('done');
+fm.addEventListener('submit',e=>{e.preventDefault();const miss=[...fm.querySelectorAll('[required]')].filter(i=>!i.value.trim()||!i.checkValidity());fm.querySelectorAll('[required]').forEach(i=>i.style.borderColor='');dn.style.display='block';
+ if(miss.length){miss.forEach(i=>i.style.borderColor=R);dn.textContent='必須項目を入力してください（赤枠の項目）。';miss[0].focus();return}
+ dn.textContent='入力内容を確認しました。これは試作ページのため、実際には送信されません。'});
+}
+</script>
+</body>
+</html>

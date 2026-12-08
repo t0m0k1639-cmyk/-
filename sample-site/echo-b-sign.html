@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エコー防災 防災サイン案</title>
+<meta name="claude:search" content="エコー防災株式会社のホームページ試作（防災サイン案）。消防の赤と白、極太の文字で「命を守る」「生活を守る」「財産を守る」が縦書きで下からせり上がり、消火栓の表示灯のような赤いランプが脈打ちます。事業内容を標識のようなプレートで見せる、ポスターのように力強いコーポレートサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a bold poster, loud and certain
+   IDEA fire-safety signage: hydrant-red plates, white frames, the round red indicator lamp, vertical lettering
+   PICTURE three giant vertical slogans rising like signboards beside a pulsing indicator lamp
+   COLOUR hydrant red #e1251b fields edge to edge, white, sign black #161616, nothing else
+   TYPE Dela Gothic One (heavy sign lettering) + Noto Sans JP
+   LAYOUT laptop: lamp and copy left, three vertical columns right, marquee ribbon at the foot; phone: columns on top, copy below */
+:root{color-scheme:light dark;--red:#e1251b;--blk:#161616;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#161616,#f2f2f2);--mute:light-dark(#555,#b5b5b5);--line:light-dark(#e3e3e3,#2c2c2c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:"Dela Gothic One","Noto Sans JP",sans-serif;font-weight:400;line-height:1.25;text-wrap:balance}
+p{margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.red{background:var(--red);color:#fff}
+.blk{background:var(--blk);color:#fff}
+.h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:20px}
+.en{display:inline-block;font:400 15px/1 "Dela Gothic One",sans-serif;letter-spacing:.08em;padding:6px 12px;border:2px solid currentColor;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;background:#fff;color:var(--red);font-weight:900;text-decoration:none;border:0;font-size:16px;font-family:inherit;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.r{background:var(--red);color:#fff}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid #ffd600;outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background .3s}
+header.solid{background:var(--blk)}
+.hd{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 18px/1.2 "Dela Gothic One",sans-serif}
+.logo i{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.logo i::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--red)}
+nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:700;font-size:15px}
+.menu{display:none;margin-left:auto;width:48px;height:48px;border:0;background:none;color:inherit}
+@media(max-width:860px){.menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--blk);padding:8px max(5vw,16px) 20px}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid #333}nav .btn{margin-top:12px}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;padding:88px max(5vw,16px) 96px;overflow:hidden}
+.hero .left{display:flex;flex-direction:column;justify-content:flex-end;gap:22px;position:relative;z-index:2}
+.lamp{width:clamp(140px,20vw,280px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative;margin-bottom:auto;margin-top:clamp(8px,4vh,40px)}
+.lamp::before{content:"";width:72%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#ff8a7e,#e1251b 45%,#9e130c)}
+.lamp::after{content:"";position:absolute;inset:-20%;border-radius:50%;border:3px solid rgba(255,255,255,.7);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+.hero .sub{font-size:clamp(16px,1.5vw,19px);font-weight:700;max-width:28em;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cols{display:flex;flex-direction:row-reverse;justify-content:flex-start;gap:clamp(10px,2vw,28px);align-items:flex-start;height:100%}
+.col{writing-mode:vertical-rl;font:400 clamp(54px,min(12.5vh,9.4vw),150px)/1 "Dela Gothic One",sans-serif;overflow:hidden;padding:0 .04em}
+.col span{display:block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.9,.2,1) forwards}
+.col:nth-child(1) span{animation-delay:.3s}
+.col:nth-child(2) span{animation-delay:.6s;color:var(--blk)}
+.col:nth-child(3) span{animation-delay:.9s}
+.col:nth-child(2){margin-top:clamp(30px,8vh,90px)}
+.col:nth-child(3){margin-top:clamp(60px,16vh,180px)}
+@keyframes up{to{transform:none}}
+.marq{position:absolute;left:0;right:0;bottom:0;background:#fff;color:var(--red);overflow:hidden;white-space:nowrap;padding:14px 0;z-index:3}
+.marq div{display:inline-block;animation:mq 28s linear infinite;font:400 20px/1 "Dela Gothic One",sans-serif}
+.marq span{margin:0 28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:80px;gap:20px}.cols{order:-1;height:auto;justify-content:center}.col{font-size:clamp(48px,15vw,80px)}.col:nth-child(2){margin-top:28px}.col:nth-child(3){margin-top:56px}.lamp{position:absolute;left:max(5vw,16px);top:96px;width:72px;margin:0}.hero .left{position:static;justify-content:flex-start}}
+/* about */
+.about{position:relative;overflow:hidden}
+.big{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font:400 clamp(140px,26vw,360px)/1 "Dela Gothic One",sans-serif;color:transparent;-webkit-text-stroke:2px var(--red);opacity:.22;pointer-events:none;user-select:none}
+.about .in{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+.nums{display:grid;gap:0;border-top:4px solid var(--red)}
+.nums div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.nums b{font:400 clamp(36px,4.4vw,56px)/1 "Dela Gothic One",sans-serif;color:var(--red);white-space:nowrap}
+.nums b small{font-size:.4em;margin-left:4px}
+@media(max-width:760px){.about .in{grid-template-columns:1fr}}
+/* service plates */
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+@media(max-width:900px){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.plates{grid-template-columns:1fr}}
+.plate{background:var(--red);color:#fff;padding:10px;transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+.plate:hover{transform:rotate(-1.5deg) translateY(-6px)}
+.plate>div{border:3px solid #fff;padding:22px 20px;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.plate h3{writing-mode:vertical-rl;font-size:clamp(22px,2.2vw,28px);line-height:1.1;max-height:9.5em}
+.plate p{margin:0;font-size:15px;font-weight:500}
+.plate svg{width:44px;height:44px;margin-bottom:10px;display:block}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:48px 0 0;padding:0;list-style:none;gap:4px}
+.flow li{background:var(--blk);color:#fff;padding:22px 30px 22px 22px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,0 0)}
+.flow li:nth-child(even){background:#2b2b2b}
+.flow h3{font-size:20px;margin-bottom:4px}
+.flow p{margin:0;font-size:14px;opacity:.85}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow li{clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),50% 100%,0 calc(100% - 14px));padding-bottom:30px}}
+/* fields */
+.rows{margin-top:24px;border-top:2px solid #fff}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;border-bottom:2px solid #fff;transition:color .3s,padding .3s}
+.row h3{font-size:clamp(30px,6vw,76px);line-height:1.1}
+.row span{font-weight:700;text-align:right}
+.row:hover{color:var(--red);padding-left:16px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.row span{text-align:left}}
+/* company */
+.co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:12px}
+@media(max-width:860px){.co{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 8px;border-bottom:1px solid var(--line)}
+th{width:7.5em;white-space:nowrap}
+.hist{list-style:none;padding:0;margin:0 0 40px}
+.hist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.hist b{font:400 30px/1 "Dela Gothic One",sans-serif;color:var(--red);white-space:nowrap}
+.hist small{display:block;font-size:13px;color:var(--mute)}
+.news{list-style:none;padding:0;margin:0}
+.news li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.news time{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* recruit */
+.rec .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.rec ul{margin:0;padding:0;list-style:none}
+.rec li{background:#fff;color:var(--red);font-weight:900;padding:14px 18px;margin-bottom:8px}
+@media(max-width:760px){.rec .in{grid-template-columns:1fr}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+label i{font-style:normal;background:var(--red);color:#fff;font-size:12px;padding:1px 6px;margin-left:6px}
+input,select,textarea{width:100%;font:16px/1.5 "Noto Sans JP",sans-serif;padding:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:130px}
+.done{display:none;grid-column:1/-1;padding:14px;border:2px solid var(--red)}
+.ct{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
+.tel div{background:var(--red);color:#fff;padding:16px 18px;margin-bottom:10px}
+.tel b{display:block;font:400 26px "Dela Gothic One";white-space:nowrap}
+.tel span{font-size:14px}
+@media(max-width:860px){.ct{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+footer{padding:40px max(5vw,16px) 24px;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer small{display:block;max-width:1240px;margin:20px auto 0;opacity:.7}
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.2,1);transition-delay:var(--rd,0s)}
+.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="hd">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>エコー防災株式会社</a>
+  <button class="menu" id="mb" aria-label="メニュー" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.6"/></svg></button>
+  <nav id="nv"><a href="#about">私たちについて</a><a href="#service">事業内容</a><a href="#field">対応施設</a><a href="#company">会社情報</a><a href="#recruit">採用情報</a><a class="btn" href="#contact">お問い合わせ</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero red" aria-label="トップ">
+  <div class="left">
+    <div class="lamp" aria-hidden="true"></div>
+    <p class="sub">私たちは本当の安心を考えています。<br>1977年の創立以来、防火・消防用設備の設計・施工から点検・補修工事まで、トータルにサポートしています。</p>
+    <div class="cta"><a class="btn" href="#contact">ご相談はこちら</a><a class="btn o" href="#service">事業内容を見る</a></div>
+  </div>
+  <h1 class="cols" aria-label="命を守る、生活を守る、財産を守る。"><span class="col"><span>命を守る</span></span><span class="col"><span>生活を守る</span></span><span class="col"><span>財産を守る</span></span></h1>
+  <div class="marq" aria-hidden="true"><div id="mq"></div></div>
+</section>
+
+<section class="band about" id="about">
+  <div class="big" aria-hidden="true">1977</div>
+  <div class="in">
+    <div class="rv">
+      <span class="en">ABOUT</span>
+      <h2 class="h2">防災のエキスパートとして、<br>トータルにサポート。</h2>
+      <p>エコー防災は、火災から人命、生活、財産を守るために、防火・消防用設備の設計・施工から販売、点検・整備まで一貫して取り組んでいます。</p>
+      <p>建物の防災計画では、図面の作成から消防署への届出、完成検査までを担当。消防設備士をはじめとする有資格者が、設備が確実に働く状態を守ります。</p>
+    </div>
+    <div class="nums rv">
+      <div><span>創立</span><b data-n="1977" data-p>1977<small>年</small></b></div>
+      <div><span>創立からの歩み</span><b data-n="49">49<small>年</small></b></div>
+      <div><span>資本金</span><b data-n="3000">3,000<small>万円</small></b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="service" style="padding-top:0">
+  <div class="in">
+    <span class="en rv">SERVICE</span>
+    <h2 class="h2 rv">設計・施工から補修工事まで。</h2>
+    <p class="rv" style="max-width:44em;color:var(--mute)">スプリンクラー設備や不活性ガス消火設備など、幅広い防災設備に対応しています。消火器の販売や、期限が切れた消火器のリサイクルも承ります。</p>
+    <div class="plates" id="plates"></div>
+    <ol class="flow">
+      <li class="rv"><h3>ご相談</h3><p>建物の概要やお困りごとをお聞かせください。</p></li>
+      <li class="rv"><h3>設計・届出</h3><p>図面を作成し、消防署への届出を行います。</p></li>
+      <li class="rv"><h3>施工・検査</h3><p>施工から完成検査まで責任を持って対応。</p></li>
+      <li class="rv"><h3>点検・補修</h3><p>法定点検と補修・改修工事で守り続けます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band blk" id="field">
+  <div class="in">
+    <span class="en rv">FIELD</span>
+    <h2 class="h2 rv">この街の、あの施設も。</h2>
+    <div class="rows">
+      <div class="row rv"><h3>ショッピングモール</h3><span>多くの人が集まる商業施設</span></div>
+      <div class="row rv"><h3>オフィスビル</h3><span>テナントが入るビル全般</span></div>
+      <div class="row rv"><h3>プラント・工場</h3><span>大規模な消火設備</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="company">
+  <div class="in">
+    <span class="en rv">COMPANY</span>
+    <h2 class="h2 rv">会社情報</h2>
+    <div class="co">
+      <table class="rv"><tbody id="prof"></tbody></table>
+      <div class="rv">
+        <h3 style="font-size:24px;margin-bottom:8px">沿革</h3>
+        <ul class="hist" id="hist"></ul>
+        <h3 style="font-size:24px;margin-bottom:8px">お知らせ</h3>
+        <ul class="news" id="nl"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band red rec" id="recruit">
+  <div class="in">
+    <div class="rv">
+      <span class="en">RECRUIT</span>
+      <h2 class="h2">消防設備の基礎から、<br>一緒に学ぼう。</h2>
+      <p>未経験の方も、消防設備の基礎から教えます。資格取得支援制度があり、少人数だからこそ任せてもらえる仕事がたくさんあります。</p>
+      <a class="btn" href="#contact">採用について問い合わせる</a>
+    </div>
+    <ul class="rv"><li>メンテナンススタッフ（未経験歓迎）</li><li>新卒採用（マイナビ2027にて募集中）</li><li>資格取得支援制度あり</li><li>転勤なし・直行直帰OK</li></ul>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="in">
+    <span class="en">CONTACT</span>
+    <h2 class="h2">お問い合わせ</h2>
+    <div class="ct">
+      <form id="form" novalidate>
+        <div><label for="f-name">お名前<i>必須</i></label><input id="f-name" autocomplete="name" required></div>
+        <div><label for="f-co">会社名</label><input id="f-co" autocomplete="organization"></div>
+        <div><label for="f-mail">メールアドレス<i>必須</i></label><input id="f-mail" type="email" autocomplete="email" required></div>
+        <div><label for="f-kind">ご用件</label><select id="f-kind"><option>設備工事のご相談</option><option>点検・整備のご依頼</option><option>消火器の購入・リサイクル</option><option>採用について</option><option>その他</option></select></div>
+        <div class="full"><label for="f-msg">内容<i>必須</i></label><textarea id="f-msg" required></textarea></div>
+        <div class="full"><button class="btn r" type="submit">内容を確認して送信</button></div>
+        <p class="done" id="done" role="status"></p>
+      </form>
+      <div class="tel">
+        <div><span>お電話（代表）・平日 9:00〜17:00</span><b>03-3249-1391</b></div>
+        <div><span>FAX</span><b>03-3249-1393</b></div>
+        <p>〒103-0002<br>東京都中央区日本橋馬喰町2-7-13 ミリナービル4F</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="blk">
+  <div class="in"><strong style="font-family:'Dela Gothic One'">エコー防災株式会社</strong><span>〒103-0002 東京都中央区日本橋馬喰町2-7-13 ミリナービル4F　TEL 03-3249-1391（代）</span></div>
+  <small>公開情報をもとに作成したリニューアル試作です（公式サイトではありません）。</small>
+</footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const mqt=['防火・消防用設備のトータルサポート','設計','施工','点検','補修工事','SINCE 1977','日本橋馬喰町'];
+const one=mqt.map(t=>`<span>${t}</span><span>●</span>`).join('');document.getElementById('mq').innerHTML=one+one;
+
+const P=[['スプリンクラー設備','火災を感知して自動で放水する設備を、建物に合わせて施工します。','M24 6v14M16 20h16M20 26l-4 8M24 26v10M28 26l4 8'],
+ ['屋内消火栓設備','初期消火のための消火栓設備の設計・施工、点検・整備を行います。','M14 8h20v32H14zM24 16a4 4 0 1 0 .1 0M18 30h12'],
+ ['泡消火設備','駐車場や工場など、油火災のおそれがある場所に適した設備です。','M10 32a7 7 0 0 1 7-7a9 9 0 0 1 16 2a6 6 0 0 1 0 12H16a6 6 0 0 1-6-7z'],
+ ['不活性ガス消火設備','電気室やサーバー室など、水を使えない場所を守る設備です。','M17 12h14v28H17zM20 8h8v4h-8zM24 20v10'],
+ ['自動火災報知設備','煙や熱をいち早く感知し、建物全体に火災を知らせます。','M24 10a10 10 0 0 1 10 10v8H14v-8a10 10 0 0 1 10-10zM12 32h24M20 38h8'],
+ ['消火器販売・リサイクル','各種消火器の販売と、期限が切れた消火器のリサイクルを承ります。','M19 16h10v24H19zM22 10h4v6h-4zM26 12h7v5']];
+document.getElementById('plates').innerHTML=P.map(p=>`<div class="plate rv"><div><h3>${p[0]}</h3><div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${p[2]}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><p>${p[1]}</p></div></div></div>`).join('');
+
+const PR=[['会社名','エコー防災株式会社'],['所在地','〒103-0002 東京都中央区日本橋馬喰町2-7-13 ミリナービル4F'],['電話','03-3249-1391（代）'],['FAX','03-3249-1393'],['創立','1977年7月'],['資本金','3,000万円'],['代表者','（要確認）'],['事業内容','消防用設備の設計・施工・保守・管理、各種消火設備の機器販売'],['建設業許可','東京都知事許可（般）第090394号 消防施設工事業'],['関連会社','株式会社マイスターエンジニアリング（業務資本提携）']];
+document.getElementById('prof').innerHTML=PR.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+const HI=[['1977','7月','エコー防災株式会社を創立'],['2017','9月','ホームページをリニューアル'],['2018','10月','株式会社マイスターエンジニアリングと業務資本提携'],['2022','3月','マイナビでの新卒採用の募集を開始']];
+document.getElementById('hist').innerHTML=HI.map(h=>`<li><b>${h[0]}</b><span><small>${h[1]}</small>${h[2]}</span></li>`).join('');
+const NW=[['2026.03.01','マイナビ2027にて新卒採用の募集を開始しました。'],['2025.03.03','マイナビ2026にて新卒採用の募集を開始しました。'],['2023.03.01','適格請求書発行事業者登録番号のご通知について'],['2019.01.16','「法定公告」ページを追加しました。'],['2018.10.23','株式会社マイスターエンジニアリングの業務資本提携。']];
+document.getElementById('nl').innerHTML=NW.map(n=>`<li><time>${n[0]}</time><span>${n[1]}</span></li>`).join('');
+
+const hdr=document.getElementById('hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>innerHeight*.6);onS();addEventListener('scroll',onS,{passive:true});
+document.querySelectorAll('.rv').forEach(e=>{const sib=[...e.parentNode.children].filter(x=>x.classList.contains('rv'));e.style.setProperty('--rd',Math.min(sib.indexOf(e),5)*.08+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');io.unobserve(e.target);
+ e.target.querySelectorAll('[data-n]').forEach(b=>{const t=b.firstChild,to=+b.dataset.n,pl=b.hasAttribute('data-p'),fr=pl?to-60:0,t1=performance.now();const st=n=>{const p=Math.min((n-t1)/1400,1),v=Math.round(fr+(to-fr)*(1-(1-p)**3));t.textContent=pl?v:v.toLocaleString('ja-JP');if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const mb=document.getElementById('mb'),nv=document.getElementById('nv');
+mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',e=>{if(e.target.closest('a'))nv.classList.remove('open')});
+const fm=document.getElementById('form'),dn=document.getElementById('done');
+fm.addEventListener('submit',e=>{e.preventDefault();const miss=[...fm.querySelectorAll('[required]')].filter(i=>!i.value.trim()||!i.checkValidity());fm.querySelectorAll('[required]').forEach(i=>i.style.borderColor='');dn.style.display='block';
+ if(miss.length){miss.forEach(i=>i.style.borderColor='#e1251b');dn.textContent='必須項目を入力してください（赤枠の項目）。';miss[0].focus();return}
+ dn.textContent='入力内容を確認しました。これは試作ページのため、実際には送信されません。'});
+}
+</script>
+</body>
+</html>
