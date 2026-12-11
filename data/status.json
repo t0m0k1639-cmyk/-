@@ -1,6 +1,6 @@
 {
- "date": "2026-12-12",
- "checked_at": "2026-12-11T02:58:21+09:00",
+ "date": "2026-12-11",
+ "checked_at": "2026-12-11T20:39:07+09:00",
  "state": "error",
  "message": "robots.txt を読めませんでした (HTTP 403)",
  "warnings": []
